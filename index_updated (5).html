@@ -1,0 +1,3140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>UAccommodation — Invisible Disability Support | University of Ottawa</title>
+<meta name="description" content="UAccommodation — a university support platform for students with invisible disabilities at the University of Ottawa, reducing barriers, simplifying accommodations, and building community." />
+
+<style>
+  /* ─────────────────────────────────────────
+     DESIGN SYSTEM
+  ───────────────────────────────────────── */
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --bg:          #f7f4f2;
+    --surface:     #ffffff;
+    --surface2:    #faf7f5;
+    --border:      #e9e2db;
+    --text:        #2a2220;
+    --text-muted:  #786c68;
+    --text-light:  #b0a49e;
+    --accent:      #9e2a2b;
+    --accent-soft: #f4dede;
+    --accent2:     #5c7a94;
+    --accent2-soft:#dce8f0;
+    --accent3:     #a07840;
+    --accent3-soft:#f0e4cc;
+    --warn:        #b07a30;
+    --warn-soft:   #f5e8d0;
+    --radius-sm:   8px;
+    --radius:      14px;
+    --radius-lg:   22px;
+    --shadow-sm:   0 1px 4px rgba(44,34,32,.06), 0 2px 8px rgba(44,34,32,.04);
+    --shadow:      0 4px 16px rgba(44,34,32,.08), 0 1px 4px rgba(44,34,32,.04);
+    --shadow-lg:   0 8px 32px rgba(44,34,32,.10), 0 2px 8px rgba(44,34,32,.06);
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body:    'DM Sans', system-ui, sans-serif;
+    --nav-h:       64px;
+    --transition:  .22s cubic-bezier(.4,0,.2,1);
+  }
+
+  [data-theme="dark"] {
+    --bg:          #1e1a19;
+    --surface:     #27201f;
+    --surface2:    #2f2726;
+    --border:      #3d3330;
+    --text:        #ede6e2;
+    --text-muted:  #9e918c;
+    --text-light:  #625650;
+    --accent:      #c9585a;
+    --accent-soft: #3a1a1a;
+    --accent2:     #7ba3be;
+    --accent2-soft:#1c2d3a;
+    --accent3:     #c89a5a;
+    --accent3-soft:#3a2a10;
+    --warn:        #c89a50;
+    --warn-soft:   #3a2a10;
+    --shadow-sm:   0 1px 4px rgba(0,0,0,.20);
+    --shadow:      0 4px 16px rgba(0,0,0,.25);
+    --shadow-lg:   0 8px 32px rgba(0,0,0,.32);
+  }
+
+  [data-theme="night"] {
+    --bg:          #0a0908;
+    --surface:     #111010;
+    --surface2:    #181514;
+    --border:      #272220;
+    --text:        #d4cbc6;
+    --text-muted:  #7a6e6a;
+    --text-light:  #4a3e3a;
+    --accent:      #a84040;
+    --accent-soft: #251010;
+    --accent2:     #5a8099;
+    --accent2-soft:#101c24;
+    --accent3:     #9a7035;
+    --accent3-soft:#1e1508;
+    --warn:        #9a7030;
+    --warn-soft:   #1e1508;
+    --shadow-sm:   0 1px 4px rgba(0,0,0,.40);
+    --shadow:      0 4px 16px rgba(0,0,0,.50);
+    --shadow-lg:   0 8px 32px rgba(0,0,0,.60);
+  }
+  [data-theme="night"] nav { background: rgba(8,6,5,.95); }
+  [data-theme="night"] footer { background: #050403; }
+
+  /* ─── RESET ─── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    transition: background var(--transition), color var(--transition);
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: var(--font-body); cursor: pointer; border: none; background: none; }
+  ul { list-style: none; }
+
+  :focus-visible {
+    outline: 2.5px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+  }
+
+  .skip-link {
+    position: absolute; top: -100px; left: 16px;
+    background: var(--accent); color: #fff;
+    padding: 8px 16px; border-radius: var(--radius-sm);
+    font-weight: 600; z-index: 9999;
+    transition: top .2s;
+  }
+  .skip-link:focus { top: 16px; }
+
+  /* ─────────────────────────────────────────
+     NAV
+  ───────────────────────────────────────── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    height: var(--nav-h);
+    background: rgba(245,242,238,.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center;
+    padding: 0 clamp(16px, 4vw, 48px);
+    gap: 8px;
+    transition: background var(--transition), border-color var(--transition);
+  }
+  [data-theme="dark"] nav { background: rgba(30,27,24,.88); }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 500;
+    letter-spacing: -.01em;
+    color: var(--text);
+    margin-right: auto;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .nav-logo span {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent);
+    display: grid; place-items: center;
+    font-size: .75rem; color: #fff; font-family: var(--font-body);
+    font-weight: 600; letter-spacing: 0;
+  }
+  .nav-links {
+    display: flex; gap: 2px; align-items: center;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    font-size: .85rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: color var(--transition), background var(--transition);
+  }
+  .nav-links a:hover { color: var(--text); background: var(--border); }
+  .nav-actions { display: flex; gap: 8px; align-items: center; margin-left: 8px; }
+  .theme-switcher {
+    display: flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+    box-shadow: var(--shadow-sm);
+  }
+  .theme-btn {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    font-size: .9rem;
+    display: grid; place-items: center;
+    color: var(--text-muted);
+    transition: all var(--transition);
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+  .theme-btn:hover { background: var(--surface2); }
+  .theme-btn.active { background: var(--accent-soft); box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+
+  /* Language toggle in nav */
+  .lang-toggle {
+    display: flex;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+    box-shadow: var(--shadow-sm);
+    align-items: center;
+  }
+  .lang-btn {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: .78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: all var(--transition);
+    background: none;
+    border: none;
+    cursor: pointer;
+    letter-spacing: .02em;
+  }
+  .lang-btn:hover { color: var(--text); }
+  .lang-btn.active { background: var(--accent); color: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+
+  .hamburger {
+    display: none;
+    flex-direction: column; gap: 5px;
+    width: 36px; height: 36px; padding: 8px;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    align-items: center; justify-content: center;
+  }
+  .hamburger span {
+    display: block; width: 18px; height: 2px;
+    background: var(--text-muted); border-radius: 2px;
+    transition: all var(--transition);
+  }
+
+  /* ─────────────────────────────────────────
+     HERO
+  ───────────────────────────────────────── */
+  #hero {
+    min-height: calc(100vh - var(--nav-h));
+    display: grid; place-items: center;
+    padding: clamp(48px, 8vw, 96px) clamp(16px, 6vw, 80px);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 20% 30%, rgba(107,143,113,.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 70%, rgba(123,157,184,.10) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 50% 10%, rgba(184,148,96,.06) 0%, transparent 60%);
+  }
+  .hero-inner { position: relative; z-index: 1; max-width: 760px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid rgba(107,143,113,.25);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: .8rem; font-weight: 600;
+    letter-spacing: .04em; text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeUp .6s ease both;
+  }
+  .hero-badge::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); flex-shrink: 0;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -.02em;
+    color: var(--text);
+    margin-bottom: 20px;
+    animation: fadeUp .6s .1s ease both;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    color: var(--text-muted);
+    max-width: 560px;
+    margin: 0 auto 36px;
+    font-weight: 300;
+    line-height: 1.7;
+    animation: fadeUp .6s .2s ease both;
+  }
+  .hero-ctas {
+    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+    animation: fadeUp .6s .3s ease both;
+  }
+  .btn-primary {
+    padding: 12px 28px; border-radius: 999px;
+    background: var(--accent); color: #fff;
+    font-size: .95rem; font-weight: 600;
+    box-shadow: 0 4px 20px rgba(107,143,113,.35);
+    transition: all var(--transition);
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover {
+    opacity: .9;
+    box-shadow: 0 6px 24px rgba(107,143,113,.45);
+    transform: translateY(-1px);
+  }
+  .btn-secondary {
+    padding: 12px 28px; border-radius: 999px;
+    background: var(--surface); color: var(--text);
+    font-size: .95rem; font-weight: 500;
+    border: 1.5px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition);
+  }
+  .btn-secondary:hover {
+    background: var(--surface2);
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+  .hero-stats {
+    display: flex; gap: clamp(24px, 4vw, 60px);
+    justify-content: center; flex-wrap: wrap;
+    margin-top: 60px;
+    animation: fadeUp .6s .4s ease both;
+  }
+  .stat { text-align: center; }
+  .stat-n {
+    font-family: var(--font-display);
+    font-size: 2rem; font-weight: 500;
+    color: var(--text);
+  }
+  .stat-label { font-size: .8rem; color: var(--text-muted); margin-top: 2px; }
+  .stat-note {
+    font-size: .7rem; color: var(--text-light);
+    margin-top: 4px; font-style: italic;
+  }
+
+  /* ─────────────────────────────────────────
+     SECTION SHELL
+  ───────────────────────────────────────── */
+  section {
+    padding: clamp(56px, 8vw, 96px) clamp(16px, 6vw, 80px);
+  }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: .75rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: .08em;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .section-label::before {
+    content: ''; width: 20px; height: 2px;
+    background: var(--accent); border-radius: 2px;
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 400; letter-spacing: -.02em;
+    color: var(--text); line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  h2 em { font-style: italic; color: var(--accent); }
+  .section-intro {
+    font-size: 1.05rem; color: var(--text-muted);
+    max-width: 540px; line-height: 1.6; font-weight: 400;
+    margin-bottom: 40px;
+    font-style: italic;
+  }
+  h3 {
+    font-family: var(--font-display);
+    font-size: 1.2rem; font-weight: 500;
+    color: var(--text); letter-spacing: -.01em;
+    margin-bottom: 6px;
+  }
+  p { color: var(--text-muted); font-size: .93rem; line-height: 1.7; }
+  .placeholder {
+    display: inline-block;
+    background: var(--border);
+    color: var(--text-light);
+    font-size: .78rem;
+    padding: 3px 8px; border-radius: 4px;
+    font-style: italic;
+    margin: 4px 0;
+  }
+
+  /* ─── CARD ─── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: clamp(20px, 3vw, 32px);
+    box-shadow: var(--shadow);
+    transition: all var(--transition);
+  }
+  .card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+  .card-sm { border-radius: var(--radius); padding: 18px 20px; }
+
+  /* ─── GRID LAYOUTS ─── */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+
+  /* ─── BADGE ─── */
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 10px; border-radius: 999px;
+    font-size: .75rem; font-weight: 600;
+  }
+  .badge-green  { background: var(--accent-soft); color: var(--accent); }
+  .badge-blue   { background: var(--accent2-soft); color: var(--accent2); }
+  .badge-gold   { background: var(--accent3-soft); color: var(--accent3); }
+  .badge-red    { background: var(--warn-soft); color: var(--warn); }
+  .badge-muted  { background: var(--border); color: var(--text-muted); }
+  .badge::before {
+    content: ''; width: 5px; height: 5px; border-radius: 50%;
+    background: currentColor; flex-shrink: 0;
+  }
+
+  /* ─── TAG / CHIP ─── */
+  .chip {
+    display: inline-flex; align-items: center;
+    padding: 4px 12px; border-radius: 999px;
+    font-size: .8rem; font-weight: 500;
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all var(--transition);
+  }
+  .chip:hover, .chip.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* ─────────────────────────────────────────
+     1. ACCOMMODATION HUB
+  ───────────────────────────────────────── */
+  #accommodations { background: var(--surface2); }
+
+  /* Hub layout — left column flexible, right column fixed width */
+  .hub-layout {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 380px);
+    gap: 24px;
+  }
+  @media (max-width: 900px) { .hub-layout { grid-template-columns: 1fr; } }
+
+  .acc-card-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 20px; gap: 12px; flex-wrap: wrap;
+  }
+  .acc-list { display: flex; flex-direction: column; gap: 14px; }
+  .acc-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    display: flex; align-items: center; gap: 14px;
+    transition: all var(--transition);
+  }
+  .acc-item:hover { border-color: var(--accent); box-shadow: var(--shadow-sm); }
+  .acc-icon {
+    width: 38px; height: 38px; border-radius: var(--radius-sm);
+    display: grid; place-items: center; font-size: 1.1rem; flex-shrink: 0;
+  }
+  .acc-info { flex: 1; min-width: 0; }
+  .acc-title { font-weight: 600; font-size: .9rem; margin-bottom: 2px; }
+  .acc-meta { font-size: .78rem; color: var(--text-light); }
+
+  /* ─── IMPROVED TRACKER ─── */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+    margin-top: 8px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    background: var(--border);
+    border-radius: 2px;
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 20px;
+    min-width: 0;
+    width: 100%;
+  }
+  .tl-item:last-child { margin-bottom: 0; }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -24px;
+    top: 4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--border);
+    border: 2px solid var(--surface);
+    z-index: 1;
+    flex-shrink: 0;
+  }
+  .tl-item.done::before  { background: var(--accent); }
+  .tl-item.active::before { background: var(--accent2); box-shadow: 0 0 0 3px var(--accent2-soft); }
+  .tl-item.pending::before { background: var(--border); }
+  .tl-date {
+    font-size: .72rem;
+    color: var(--text-light);
+    margin-bottom: 3px;
+    line-height: 1.4;
+    white-space: normal;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  .tl-step {
+    font-size: .875rem;
+    font-weight: 600;
+    line-height: 1.4;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .tl-desc {
+    font-size: .78rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+  }
+
+  /* Request Form Preview */
+  .form-preview label {
+    display: block; font-size: .8rem; font-weight: 600;
+    color: var(--text-muted); margin-bottom: 5px; margin-top: 14px;
+  }
+  .form-preview label:first-of-type { margin-top: 0; }
+  .form-field {
+    width: 100%; padding: 9px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    color: var(--text); font-family: var(--font-body); font-size: .88rem;
+    transition: border-color var(--transition);
+    resize: none;
+  }
+  .form-field:focus { border-color: var(--accent); outline: none; }
+  .form-field[disabled] { opacity: .5; cursor: not-allowed; }
+
+  /* ─── Recorded Lectures Card ─── */
+  .lecture-list { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+  .lecture-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+    transition: all var(--transition);
+  }
+  .lecture-item:hover { border-color: var(--accent2); box-shadow: var(--shadow-sm); }
+  .lecture-icon {
+    width: 38px; height: 38px; border-radius: var(--radius-sm);
+    background: var(--accent2-soft);
+    display: grid; place-items: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .lecture-info { flex: 1; min-width: 0; }
+  .lecture-title { font-weight: 600; font-size: .88rem; margin-bottom: 2px; color: var(--text); }
+  .lecture-meta { font-size: .75rem; color: var(--text-light); line-height: 1.5; }
+  .lecture-actions { display: flex; gap: 6px; flex-wrap: wrap; flex-shrink: 0; }
+  .btn-mini {
+    padding: 5px 12px; border-radius: 999px;
+    font-size: .75rem; font-weight: 600;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    transition: all var(--transition);
+    cursor: pointer;
+    font-family: var(--font-body);
+  }
+  .btn-mini:hover { border-color: var(--accent2); color: var(--accent2); background: var(--accent2-soft); }
+  .btn-mini-primary {
+    background: var(--accent2); color: #fff;
+    border-color: var(--accent2);
+  }
+  .btn-mini-primary:hover { opacity: .88; }
+
+  /* ─────────────────────────────────────────
+     AUDIO ACCESSIBILITY
+  ───────────────────────────────────────── */
+  .audio-bar {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--accent2-soft);
+    border: 1px solid rgba(92,122,148,.2);
+    border-radius: var(--radius-sm);
+    padding: 9px 14px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+  .audio-bar-icon { font-size: 1.1rem; flex-shrink: 0; }
+  .audio-bar-label { font-size: .78rem; font-weight: 600; color: var(--accent2); flex: 1; min-width: 120px; }
+  .audio-bar-note { font-size: .7rem; color: var(--text-muted); font-style: italic; }
+  .btn-audio {
+    padding: 5px 14px; border-radius: 999px;
+    background: var(--accent2); color: #fff;
+    font-size: .75rem; font-weight: 600;
+    border: none; cursor: pointer;
+    font-family: var(--font-body);
+    transition: all var(--transition);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .btn-audio:hover { opacity: .88; }
+
+  /* ─────────────────────────────────────────
+     2. COMMUNICATION CENTRE
+  ───────────────────────────────────────── */
+  #communication { background: var(--bg); }
+  .comm-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 20px; height: 540px;
+  }
+  @media (max-width: 800px) {
+    .comm-layout { grid-template-columns: 1fr; height: auto; }
+  }
+  .comm-sidebar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .comm-sidebar-header {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--border);
+    font-weight: 600; font-size: .88rem;
+    background: var(--surface2);
+  }
+  .thread-list { flex: 1; overflow-y: auto; }
+  .thread-item {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background var(--transition);
+    display: grid; gap: 3px;
+  }
+  .thread-item:hover { background: var(--surface2); }
+  .thread-item.active { background: var(--accent-soft); border-left: 3px solid var(--accent); }
+  .thread-name { font-size: .85rem; font-weight: 600; }
+  .thread-preview { font-size: .75rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .thread-meta { display: flex; justify-content: space-between; align-items: center; }
+  .thread-time { font-size: .7rem; color: var(--text-light); }
+  .unread-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--accent);
+  }
+  .comm-main {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  .comm-header {
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 12px;
+    background: var(--surface2);
+  }
+  .avatar {
+    width: 34px; height: 34px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-size: .8rem; font-weight: 700; color: #fff;
+    flex-shrink: 0;
+  }
+  .messages { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+  .msg {
+    max-width: 78%; padding: 11px 15px;
+    border-radius: var(--radius);
+    font-size: .88rem; line-height: 1.6;
+  }
+  .msg-received {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: var(--radius) var(--radius) var(--radius) 4px;
+    align-self: flex-start;
+  }
+  .msg-sent {
+    background: var(--accent);
+    color: #fff;
+    border-radius: var(--radius) var(--radius) 4px var(--radius);
+    align-self: flex-end;
+  }
+  .msg-label { font-size: .7rem; color: var(--text-light); margin-bottom: 3px; }
+  .msg-input-area {
+    border-top: 1px solid var(--border);
+    padding: 14px 18px;
+    display: flex; gap: 10px; align-items: flex-end;
+    background: var(--surface2);
+  }
+  .msg-input {
+    flex: 1; padding: 9px 13px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    font-family: var(--font-body); font-size: .88rem;
+    color: var(--text); resize: none; height: 38px;
+    transition: border-color var(--transition);
+  }
+  .msg-input:focus { border-color: var(--accent); outline: none; }
+  .btn-send {
+    padding: 8px 18px; border-radius: var(--radius-sm);
+    background: var(--accent); color: #fff;
+    font-size: .85rem; font-weight: 600;
+    transition: all var(--transition);
+    white-space: nowrap;
+  }
+  .btn-send:hover { opacity: .88; }
+  .template-grid { display: grid; gap: 10px; }
+  .template-item {
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: all var(--transition);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .template-item:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .template-item .icon { font-size: 1.2rem; }
+  .template-name { font-size: .85rem; font-weight: 600; }
+  .template-desc { font-size: .75rem; color: var(--text-muted); margin-top: 1px; }
+
+  /* ─────────────────────────────────────────
+     3. PERSONALIZED SUPPORT
+  ───────────────────────────────────────── */
+  #support { background: var(--surface2); }
+  .condition-tabs {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px;
+  }
+  .cond-tab {
+    padding: 8px 18px; border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    font-size: .85rem; font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all var(--transition);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .cond-tab:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .cond-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 4px 14px rgba(107,143,113,.3); }
+  .support-panel { display: none; animation: fadeUp .35s ease; }
+  .support-panel.active { display: block; }
+  .support-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .support-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    transition: all var(--transition);
+  }
+  .support-card:hover { box-shadow: var(--shadow); border-color: var(--accent2); }
+  .support-card-icon {
+    width: 44px; height: 44px; border-radius: var(--radius-sm);
+    display: grid; place-items: center; font-size: 1.3rem;
+    margin-bottom: 14px;
+  }
+  .support-card h4 {
+    font-size: .9rem; font-weight: 600;
+    color: var(--text); margin-bottom: 6px;
+  }
+  .support-card p { font-size: .82rem; }
+  .rights-box {
+    background: var(--accent2-soft);
+    border: 1px solid rgba(123,157,184,.25);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-top: 20px;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .rights-box-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+  .rights-box h4 { font-size: .88rem; font-weight: 600; color: var(--accent2); margin-bottom: 4px; }
+  .rights-box p { font-size: .82rem; color: var(--text-muted); }
+
+  /* ─────────────────────────────────────────
+     4. CALM SPACES
+  ───────────────────────────────────────── */
+  #spaces { background: var(--bg); }
+  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+  .space-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: all var(--transition);
+  }
+  .space-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+  .space-img {
+    width: 100%; height: 160px;
+    background: linear-gradient(135deg, var(--accent-soft), var(--accent2-soft));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; color: var(--text-muted);
+    overflow: hidden; position: relative;
+  }
+  .space-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    display: block; transition: transform .4s ease;
+  }
+  .space-card:hover .space-img img { transform: scale(1.04); }
+  .space-body { padding: 16px; }
+  .space-name { font-weight: 600; font-size: .9rem; margin-bottom: 4px; }
+  .space-attrs { display: flex; flex-wrap: wrap; gap: 5px; margin: 10px 0; }
+  .space-attr {
+    font-size: .7rem; padding: 2px 8px; border-radius: 999px;
+    background: var(--surface2); border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  /* ─────────────────────────────────────────
+     5. FLEXIBLE PLANNER
+  ───────────────────────────────────────── */
+  #planner { background: var(--surface2); }
+  .day-toggle {
+    display: flex; gap: 10px; margin-bottom: 28px; flex-wrap: wrap;
+  }
+  .day-btn {
+    flex: 1; min-width: 140px;
+    padding: 18px 20px;
+    border-radius: var(--radius);
+    border: 2px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+    transition: all var(--transition);
+    text-align: left;
+  }
+  .day-btn:hover { border-color: var(--accent); }
+  .day-btn.selected-good { border-color: var(--accent); background: var(--accent-soft); }
+  .day-btn.selected-hard { border-color: var(--warn); background: var(--warn-soft); }
+  .day-btn-emoji { font-size: 1.8rem; margin-bottom: 6px; }
+  .day-btn-label { font-size: .85rem; font-weight: 600; margin-bottom: 2px; }
+  .day-btn-desc { font-size: .75rem; color: var(--text-muted); }
+  .planner-board {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .task-column {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .task-col-header {
+    padding: 12px 16px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    font-size: .82rem; font-weight: 700;
+    display: flex; justify-content: space-between; align-items: center;
+    text-transform: uppercase; letter-spacing: .05em;
+    color: var(--text-muted);
+  }
+  .task-items { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .task-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    cursor: grab;
+    transition: all var(--transition);
+    font-size: .84rem;
+  }
+  .task-item:hover { border-color: var(--accent2); box-shadow: var(--shadow-sm); }
+  .task-label { font-weight: 500; margin-bottom: 4px; }
+  .task-attrs { display: flex; gap: 5px; flex-wrap: wrap; }
+  .energy-bar {
+    display: flex; align-items: center; gap: 8px;
+    margin-top: 6px;
+  }
+  .energy-dots { display: flex; gap: 3px; }
+  .edot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--border); transition: background var(--transition);
+  }
+  .edot.filled { background: var(--accent3); }
+  .energy-label { font-size: .7rem; color: var(--text-light); }
+
+  /* ─────────────────────────────────────────
+     6. EDUCATION / AWARENESS
+  ───────────────────────────────────────── */
+  #education { background: var(--bg); }
+  .myth-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: all var(--transition);
+  }
+  .myth-card:hover { box-shadow: var(--shadow-lg); }
+  .myth-top {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+    background: var(--warn-soft);
+  }
+  .myth-top .label { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--warn); margin-bottom: 8px; }
+  .myth-top p { font-size: .92rem; font-weight: 500; color: var(--text); font-style: italic; }
+  .fact-bottom { padding: 20px 24px; }
+  .fact-bottom .label { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin-bottom: 8px; }
+  .fact-bottom p { font-size: .88rem; color: var(--text-muted); }
+  .awareness-strip {
+    background: linear-gradient(135deg, var(--accent-soft), var(--accent2-soft));
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 36px 40px;
+    text-align: center;
+    margin-top: 32px;
+  }
+  .awareness-strip blockquote {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 3vw, 1.7rem);
+    font-weight: 400; font-style: italic;
+    color: var(--text);
+    line-height: 1.4;
+    max-width: 600px; margin: 0 auto 12px;
+  }
+  .awareness-strip cite { font-size: .8rem; color: var(--text-muted); font-style: normal; }
+  .practice-card {
+    background: var(--surface);
+    border-left: 4px solid var(--accent2);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 16px 18px;
+    border-top: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    transition: all var(--transition);
+  }
+  .practice-card:hover { box-shadow: var(--shadow-sm); }
+  .practice-card h4 { font-size: .88rem; font-weight: 600; margin-bottom: 4px; }
+  .practice-card p { font-size: .8rem; }
+  .audience-pill {
+    display: inline-block; margin-bottom: 6px;
+    font-size: .65rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+    color: var(--accent2); background: var(--accent2-soft);
+    padding: 2px 8px; border-radius: 999px;
+  }
+
+  /* ─────────────────────────────────────────
+     WHY THIS MATTERS
+  ───────────────────────────────────────── */
+  #why-matters {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .why-matters-inner {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .why-matters-body {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-top: 36px;
+  }
+  .why-pillar {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 20px 22px;
+  }
+  .why-pillar-icon { font-size: 1.5rem; margin-bottom: 10px; }
+  .why-pillar h3 { font-size: 1rem; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+  .why-pillar p { font-size: .86rem; color: var(--text-muted); line-height: 1.6; }
+  .why-lead {
+    font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+    color: var(--text);
+    max-width: 720px;
+    line-height: 1.9;
+    font-weight: 400;
+    margin-bottom: 8px;
+  }
+  .why-lead strong { font-family: var(--font-display); font-size: 1.2em; color: var(--accent); font-weight: 600; }
+  .why-lead em { font-style: italic; color: var(--accent2); }
+  .why-cite { font-size: .78rem; color: var(--text-light); font-style: italic; margin-top: 12px; }
+
+  /* ─────────────────────────────────────────
+     PROFESSOR VIEW
+  ───────────────────────────────────────── */
+  #faculty { background: var(--surface2); }
+  .faculty-note {
+    display: flex; gap: 12px; align-items: center;
+    background: var(--accent3-soft);
+    border: 1px solid rgba(184,148,96,.25);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    font-size: .82rem; color: var(--text-muted);
+    margin-bottom: 28px;
+  }
+
+  /* ─────────────────────────────────────────
+     REFERENCES SECTION
+  ───────────────────────────────────────── */
+  #references { background: var(--surface2); }
+  .ref-list { display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
+  .ref-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent2);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 14px 18px;
+    font-size: .85rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+  }
+  .ref-item a { color: var(--accent2); text-decoration: underline; word-break: break-all; }
+  .ref-item strong { color: var(--text); font-weight: 600; display: block; margin-bottom: 2px; }
+
+  /* ─────────────────────────────────────────
+     ANONYMOUS FEEDBACK / LIVED EXPERIENCE
+  ───────────────────────────────────────── */
+  .anon-box {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-top: 4px solid var(--accent);
+    border-radius: var(--radius-lg);
+    padding: clamp(24px, 4vw, 40px);
+    box-shadow: var(--shadow);
+    margin-top: 40px;
+  }
+  .anon-header {
+    display: flex; align-items: flex-start; gap: 16px;
+    margin-bottom: 20px; flex-wrap: wrap;
+  }
+  .anon-icon {
+    width: 48px; height: 48px; border-radius: var(--radius);
+    background: var(--accent-soft);
+    display: grid; place-items: center;
+    font-size: 1.4rem; flex-shrink: 0;
+  }
+  .anon-header-text h3 { margin-bottom: 4px; }
+  .anon-share-options {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin: 18px 0;
+  }
+  .anon-option {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    cursor: pointer;
+    transition: all var(--transition);
+    flex: 1; min-width: 180px;
+  }
+  .anon-option:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .anon-option input[type="checkbox"] {
+    accent-color: var(--accent);
+    width: 16px; height: 16px; flex-shrink: 0; cursor: pointer;
+  }
+  .anon-option-label { font-size: .86rem; font-weight: 500; color: var(--text); }
+  .anon-option-desc { font-size: .75rem; color: var(--text-muted); margin-top: 1px; }
+  .anon-category { margin-bottom: 14px; }
+  .anon-category label {
+    display: block; font-size: .8rem; font-weight: 600;
+    color: var(--text-muted); margin-bottom: 5px;
+  }
+  .anon-privacy-note {
+    display: flex; gap: 10px; align-items: flex-start;
+    background: var(--accent-soft);
+    border: 1px solid rgba(158,42,43,.15);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    margin-top: 16px;
+    font-size: .8rem; color: var(--text-muted); line-height: 1.5;
+  }
+  .anon-privacy-note span:first-child { flex-shrink: 0; font-size: 1rem; margin-top: 1px; }
+  .anon-submit-row {
+    display: flex; gap: 10px; align-items: center;
+    margin-top: 18px; flex-wrap: wrap;
+  }
+  .anon-confirmation {
+    display: none;
+    background: var(--accent-soft);
+    border: 1px solid rgba(158,42,43,.2);
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    font-size: .88rem; color: var(--accent);
+    font-weight: 500; margin-top: 14px;
+    align-items: center; gap: 8px;
+  }
+  .anon-confirmation.visible { display: flex; animation: fadeUp .4s ease; }
+
+  /* ─────────────────────────────────────────
+     IMAGE STYLES
+  ───────────────────────────────────────── */
+  .section-img-wrap {
+    margin: 28px 0 8px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .img-caption {
+    font-size: .72rem;
+    color: var(--text-muted);
+    padding: 8px 12px;
+    background: var(--surface2);
+    border-top: 1px solid var(--border);
+    font-style: italic;
+    line-height: 1.5;
+  }
+  .img-caption strong {
+    color: var(--text-light);
+    font-style: normal;
+    font-size: .68rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+  .hero-img-wrap {
+    margin-top: 44px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-lg);
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-img-caption {
+    font-size: .72rem;
+    color: var(--text-light);
+    padding: 8px 14px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    font-style: italic;
+  }
+
+  /* ─────────────────────────────────────────
+     FOOTER
+  ───────────────────────────────────────── */
+  footer {
+    background: var(--text);
+    color: rgba(255,255,255,.5);
+    padding: 48px clamp(16px, 6vw, 80px);
+  }
+  [data-theme="dark"] footer { background: #111; }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+    align-items: start;
+  }
+  @media (max-width: 600px) { .footer-inner { grid-template-columns: 1fr; } }
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 1.5rem; font-weight: 400;
+    color: rgba(255,255,255,.8);
+    margin-bottom: 6px;
+  }
+  .footer-tagline { font-size: .82rem; }
+  .footer-right { text-align: right; }
+  @media (max-width: 600px) { .footer-right { text-align: left; } }
+  .footer-info { font-size: .82rem; line-height: 1.9; }
+  .footer-divider {
+    border: none; border-top: 1px solid rgba(255,255,255,.08);
+    margin: 32px 0 20px;
+  }
+  .footer-bottom {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    font-size: .75rem;
+  }
+  .a11y-note {
+    display: flex; align-items: center; gap: 6px;
+    color: var(--accent); font-size: .75rem;
+  }
+
+  /* ─────────────────────────────────────────
+     ANIMATIONS
+  ───────────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in { animation: fadeUp .5s ease both; }
+
+  /* ─────────────────────────────────────────
+     SCROLLBAR
+  ───────────────────────────────────────── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-light); }
+
+  /* ─────────────────────────────────────────
+     RESPONSIVE UTILS
+  ───────────────────────────────────────── */
+  .max-w { max-width: 1200px; margin: 0 auto; }
+  @media (max-width: 700px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .lang-toggle { display: none; }
+    .nav-links.open {
+      display: flex; flex-direction: column;
+      position: fixed; top: var(--nav-h); left: 0; right: 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px 20px;
+      z-index: 99;
+      box-shadow: var(--shadow);
+    }
+    .nav-links.open a { padding: 10px 0; font-size: .95rem; }
+    .hero-stats { gap: 20px; }
+    .hub-layout { grid-template-columns: 1fr; }
+  }
+
+  .section-divider {
+    width: 100%; height: 1px;
+    background: var(--border);
+    margin: 0;
+  }
+
+  /* Utility */
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .mt-sm { margin-top: 8px; }
+  .mt-md { margin-top: 16px; }
+  .mt-lg { margin-top: 28px; }
+  .mb-sm { margin-bottom: 8px; }
+  .mb-md { margin-bottom: 16px; }
+  .text-right { text-align: right; }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px;
+    padding: 0; margin: -1px; overflow: hidden;
+    clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+
+  /* Citation marker */
+  sup.cite {
+    font-size: .65rem;
+    color: var(--accent2);
+    font-weight: 600;
+    margin-left: 1px;
+  }
+</style>
+</head>
+
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- ═══════════════════════════════════════
+     NAVIGATION
+════════════════════════════════════════ -->
+<nav role="navigation" aria-label="Main navigation">
+  <a href="#hero" class="nav-logo" aria-label="UAccommodation home">
+    <span aria-hidden="true">U</span>
+    UAccommodation
+  </a>
+
+  <ul class="nav-links" id="navLinks" role="list">
+    <li><a href="#accommodations" data-en="Accommodations" data-fr="Demandes d'adaptation">Accommodations</a></li>
+    <li><a href="#communication" data-en="Communication" data-fr="Communication">Communication</a></li>
+    <li><a href="#support" data-en="Support" data-fr="Soutien">Support</a></li>
+    <li><a href="#spaces" data-en="Calm Spaces" data-fr="Espaces calmes">Calm Spaces</a></li>
+    <li><a href="#planner" data-en="Planner" data-fr="Planificateur">Planner</a></li>
+    <li><a href="#education" data-en="Awareness" data-fr="Sensibilisation">Awareness</a></li>
+    <li><a href="#references" data-en="References" data-fr="Références">References</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <!-- Language toggle -->
+    <div class="lang-toggle" role="group" aria-label="Language / Langue">
+      <button class="lang-btn active" id="langEN" aria-label="Switch to English" aria-pressed="true">EN</button>
+      <button class="lang-btn" id="langFR" aria-label="Passer au français" aria-pressed="false">FR</button>
+    </div>
+
+    <div class="theme-switcher" role="group" aria-label="Choose colour theme">
+      <button class="theme-btn active" id="themeLight" aria-label="Light mode" aria-pressed="true" title="Light mode">☀️</button>
+      <button class="theme-btn" id="themeDark"  aria-label="Dark mode" aria-pressed="false" title="Dark mode">🌙</button>
+      <button class="theme-btn" id="themeNight" aria-label="Night mode" aria-pressed="false" title="Night mode">🌑</button>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════
+     HERO
+════════════════════════════════════════ -->
+<main id="main-content">
+<section id="hero" aria-labelledby="hero-heading">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-badge" role="note" data-en="App Prototype · University of Ottawa" data-fr="Prototype d'application · Université d'Ottawa">App Prototype · University of Ottawa</div>
+    <h1 id="hero-heading">
+      <span data-en="University support," data-fr="Un soutien universitaire,">University support,</span><br>
+      <span data-en="built for" data-fr="conçu pour">built for</span> <em data-en="every" data-fr="chaque">every</em> <span data-en="student" data-fr="étudiant·e">student</span>
+    </h1>
+    <p class="hero-sub" data-en="Empowering Students Through Accommodations." data-fr="Soutenir les étudiant·es grâce aux mesures d'adaptation.">
+      Empowering Students Through Accommodations.
+    </p>
+    <div class="hero-ctas">
+      <a href="#accommodations" class="btn-primary">
+        <span aria-hidden="true">✦</span> <span data-en="Explore the prototype" data-fr="Explorer le prototype">Explore the prototype</span>
+      </a>
+      <a href="#education" class="btn-secondary" data-en="Learn about invisible disabilities" data-fr="En savoir plus sur les handicaps invisibles">Learn about invisible disabilities</a>
+    </div>
+
+    <div class="hero-stats" role="region" aria-label="Key statistics">
+      <div class="stat">
+        <div class="stat-n">4.4M</div>
+        <div class="stat-label" data-en="Canadians living with a disability" data-fr="Canadien·nes vivant avec un handicap">Canadians living with a disability</div>
+        <div class="stat-note">(Mullins &amp; Preyde, 2013)</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n">~500K</div>
+        <div class="stat-label" data-en="Of those with a non-visible disability" data-fr="Dont des personnes avec un handicap non visible">Of those with a non-visible disability</div>
+        <div class="stat-note">(Mullins &amp; Preyde, 2013)</div>
+      </div>
+    </div>
+
+    <!-- Hero image -->
+    <div class="hero-img-wrap" role="img" aria-label="A calm, low-stimulation university study space with warm lighting and bookshelves">
+      <svg viewBox="0 0 900 260" xmlns="http://www.w3.org/2000/svg" width="900" height="260" style="width:100%;height:260px;display:block" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="hbg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f0e8e0"/>
+            <stop offset="100%" stop-color="#dce8f0"/>
+          </linearGradient>
+          <linearGradient id="hfloor" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#d4c5b5"/>
+            <stop offset="100%" stop-color="#c8b8a5"/>
+          </linearGradient>
+        </defs>
+        <rect width="900" height="260" fill="url(#hbg)"/>
+        <ellipse cx="720" cy="60" rx="280" ry="160" fill="rgba(255,220,150,0.18)"/>
+        <rect x="0" y="200" width="900" height="60" fill="url(#hfloor)"/>
+        <rect x="0" y="80" width="900" height="10" fill="#c4b09a" opacity=".5"/>
+        <rect x="30" y="90" width="110" height="110" rx="4" fill="#c8b49a" opacity=".6"/>
+        <rect x="38" y="98" width="8" height="90" rx="2" fill="#9e6b4a" opacity=".7"/>
+        <rect x="50" y="98" width="6" height="90" rx="2" fill="#7a8a6a" opacity=".7"/>
+        <rect x="60" y="98" width="10" height="90" rx="2" fill="#a07840" opacity=".7"/>
+        <rect x="74" y="98" width="7" height="90" rx="2" fill="#5c7a94" opacity=".7"/>
+        <rect x="85" y="98" width="9" height="90" rx="2" fill="#9e2a2b" opacity=".5"/>
+        <rect x="98" y="98" width="6" height="90" rx="2" fill="#6b8f71" opacity=".6"/>
+        <rect x="108" y="98" width="8" height="90" rx="2" fill="#c89a5a" opacity=".6"/>
+        <rect x="120" y="98" width="7" height="90" rx="2" fill="#786c68" opacity=".5"/>
+        <rect x="760" y="90" width="110" height="110" rx="4" fill="#c8b49a" opacity=".6"/>
+        <rect x="768" y="98" width="8" height="90" rx="2" fill="#5c7a94" opacity=".7"/>
+        <rect x="780" y="98" width="6" height="90" rx="2" fill="#9e2a2b" opacity=".5"/>
+        <rect x="790" y="98" width="10" height="90" rx="2" fill="#a07840" opacity=".7"/>
+        <rect x="804" y="98" width="7" height="90" rx="2" fill="#6b8f71" opacity=".6"/>
+        <rect x="815" y="98" width="9" height="90" rx="2" fill="#786c68" opacity=".5"/>
+        <rect x="828" y="98" width="6" height="90" rx="2" fill="#c89a5a" opacity=".6"/>
+        <rect x="838" y="98" width="8" height="90" rx="2" fill="#5c7a94" opacity=".5"/>
+        <rect x="850" y="98" width="7" height="90" rx="2" fill="#9e2a2b" opacity=".4"/>
+        <rect x="140" y="165" width="220" height="12" rx="3" fill="#b8966a"/>
+        <rect x="170" y="177" width="8" height="28" fill="#a07840"/>
+        <rect x="330" y="177" width="8" height="28" fill="#a07840"/>
+        <rect x="540" y="165" width="220" height="12" rx="3" fill="#b8966a"/>
+        <rect x="570" y="177" width="8" height="28" fill="#a07840"/>
+        <rect x="730" y="177" width="8" height="28" fill="#a07840"/>
+        <rect x="200" y="148" width="80" height="17" rx="2" fill="#d4cfc8"/>
+        <rect x="200" y="163" width="80" height="4" rx="1" fill="#b0a49e"/>
+        <rect x="295" y="152" width="40" height="13" rx="1" fill="#f4f0ec"/>
+        <line x1="315" y1="152" x2="315" y2="165" stroke="#ccc" stroke-width="1"/>
+        <rect x="620" y="153" width="16" height="14" rx="3" fill="#f7f4f2"/>
+        <ellipse cx="628" cy="153" rx="8" ry="2.5" fill="#e0d8d0"/>
+        <rect x="450" y="150" width="8" height="50" rx="2" fill="#8a6a40"/>
+        <ellipse cx="454" cy="148" rx="22" ry="18" fill="#6b8f71" opacity=".8"/>
+        <ellipse cx="442" cy="155" rx="14" ry="12" fill="#5a7d60" opacity=".7"/>
+        <ellipse cx="466" cy="158" rx="13" ry="11" fill="#4a6d50" opacity=".6"/>
+        <rect x="390" y="0" width="120" height="150" rx="4" fill="rgba(255,240,200,0.22)"/>
+        <rect x="448" y="0" width="2" height="150" fill="rgba(200,170,120,0.3)"/>
+        <rect x="390" y="74" width="120" height="2" fill="rgba(200,170,120,0.3)"/>
+        <text x="450" y="240" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="rgba(120,108,104,0.5)" font-style="italic">University of Ottawa — illustrative study environment</text>
+      </svg>
+      <div class="hero-img-caption" data-en="Illustration of a quiet, warmly lit university study space — representing a calm, accessible environment for students with invisible disabilities." data-fr="Illustration d'un espace d'étude universitaire calme et chaleureusement éclairé — représentant un environnement accessible et serein pour les étudiant·es vivant avec un handicap invisible.">
+        Illustration of a quiet, warmly lit university study space — representing a calm, accessible environment for students with invisible disabilities.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider" aria-hidden="true"></div>
+
+<!-- ═══════════════════════════════════════
+     WHY THIS MATTERS
+════════════════════════════════════════ -->
+<section id="why-matters" aria-labelledby="why-heading">
+  <div class="max-w why-matters-inner">
+    <div class="section-label" aria-hidden="true">Context</div>
+    <h2 id="why-heading" data-en="Why This <em>Matters</em>" data-fr="Pourquoi c'est <em>important</em>">Why This <em>Matters</em></h2>
+
+    <p class="why-lead" data-en="Most university systems weren't built for students with invisible disabilities. <em>This one is.</em>" data-fr="La plupart des systèmes universitaires n'ont pas été conçus pour les étudiant·es vivant avec un handicap invisible. <em>Celui-ci, oui.</em>">
+      Most university systems weren't built for students with invisible disabilities. <em>This one is.</em>
+    </p>
+
+    <div class="why-matters-body">
+      <div class="why-pillar">
+        <div class="why-pillar-icon" aria-hidden="true">🔍</div>
+        <h3 data-en="Invisible does not mean absent" data-fr="Invisible ne veut pas dire absent">Invisible does not mean absent</h3>
+        <p data-en="No visible symptoms doesn't mean no disability. Many students hide their needs entirely to avoid judgment." data-fr="L'absence de symptômes visibles ne signifie pas l'absence d'un handicap. De nombreux·ses étudiant·es cachent entièrement leurs besoins pour éviter d'être jugé·es.">No visible symptoms doesn't mean no disability. Many students hide their needs entirely to avoid judgment.</p>
+      </div>
+      <div class="why-pillar">
+        <div class="why-pillar-icon" aria-hidden="true">🏛️</div>
+        <h3 data-en="Systemic barriers in universities" data-fr="Des obstacles systémiques dans les universités">Systemic barriers in universities</h3>
+        <p data-en="Long processes. Piles of paperwork. Professors who don't follow through. The system is hard — even after approval." data-fr="Des démarches longues. Une montagne de paperasse. Des professeur·es qui ne donnent pas suite. Le système est difficile à traverser — même après l'approbation.">Long processes. Piles of paperwork. Professors who don't follow through. The system is hard — even after approval.</p>
+      </div>
+      <div class="why-pillar">
+        <div class="why-pillar-icon" aria-hidden="true">🌱</div>
+        <h3 data-en="Inclusion, dignity, and access" data-fr="Inclusion, dignité et accessibilité">Inclusion, dignity, and access</h3>
+        <p data-en="One platform. Less advocacy burden. More time for school." data-fr="Une seule plateforme. Moins de démarches à faire soi-même. Plus de temps pour les études.">One platform. Less advocacy burden. More time for school.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider" aria-hidden="true"></div>
+
+<!-- ═══════════════════════════════════════
+     1. ACCOMMODATION HUB
+════════════════════════════════════════ -->
+<section id="accommodations" aria-labelledby="acc-heading">
+  <div class="max-w">
+    <div class="section-label" aria-hidden="true" data-en="Feature 01" data-fr="Fonctionnalité 01">Feature 01</div>
+    <h2 id="acc-heading" data-en="Accommodation <em>Hub</em>" data-fr="Centre de <em>demandes</em>">Accommodation <em>Hub</em></h2>
+    <p class="section-intro" data-en="Your accommodations. All in one place." data-fr="Vos mesures d'adaptation. Au même endroit.">Your accommodations. All in one place.</p>
+
+    <!-- Audio bar -->
+    <div class="audio-bar" role="region" aria-label="Audio accessibility for Accommodation Hub section">
+      <span class="audio-bar-icon" aria-hidden="true">🔊</span>
+      <span class="audio-bar-label">Listen to this section</span>
+      <button class="btn-audio" aria-label="Play audio summary of Accommodation Hub (prototype feature)" onclick="alert('Audio accessibility feature — prototype demo.\n\nIn the full app, this would read aloud a summary of the Accommodation Hub, including your current accommodations and how to submit a new request.')">▶ Play audio</button>
+      <span class="audio-bar-note">Prototype demo — audio feature</span>
+    </div>
+
+    <div class="hub-layout" style="margin-top:24px">
+      <!-- LEFT: Current Accommodations + Request Form -->
+      <div>
+        <!-- Current Accommodations -->
+        <div class="card" aria-labelledby="current-acc-heading">
+          <div class="acc-card-header">
+            <div>
+              <h3 id="current-acc-heading">Your current accommodations</h3>
+              <p class="mt-sm">Active for the current academic year</p>
+            </div>
+            <span class="badge badge-green" aria-label="Status: Active">Active</span>
+          </div>
+
+          <ul class="acc-list" role="list" aria-label="Current accommodation list">
+            <li class="acc-item" role="listitem">
+              <div class="acc-icon" style="background:var(--accent-soft)" aria-hidden="true">📝</div>
+              <div class="acc-info">
+                <div class="acc-title">Extended Time on Examinations</div>
+                <div class="acc-meta">All courses · Verified by Academic Accommodations Service</div>
+              </div>
+              <span class="badge badge-green">Approved</span>
+            </li>
+            <li class="acc-item" role="listitem">
+              <div class="acc-icon" style="background:var(--accent2-soft)" aria-hidden="true">🎙️</div>
+              <div class="acc-info">
+                <div class="acc-title">Lecture Recordings Access</div>
+                <div class="acc-meta">HSS 3103, BIO 2104 · Confirmed via Ventus CAM letter</div>
+              </div>
+              <span class="badge badge-green">Approved</span>
+            </li>
+            <li class="acc-item" role="listitem">
+              <div class="acc-icon" style="background:var(--accent3-soft)" aria-hidden="true">🏠</div>
+              <div class="acc-info">
+                <div class="acc-title">Distraction-Reduced Testing Room</div>
+                <div class="acc-meta">All exams · Coordinated through the Exam Centre</div>
+              </div>
+              <span class="badge badge-gold">Pending confirmation</span>
+            </li>
+            <li class="acc-item" role="listitem">
+              <div class="acc-icon" style="background:var(--warn-soft)" aria-hidden="true">📅</div>
+              <div class="acc-info">
+                <div class="acc-title">Flexible Deadline Extensions</div>
+                <div class="acc-meta">Up to 72 hrs · Requires advance notice</div>
+              </div>
+              <span class="badge badge-red">Renewal needed</span>
+            </li>
+          </ul>
+
+          <div class="mt-lg row">
+            <button class="btn-primary" aria-label="Request a new accommodation">+ New Request</button>
+            <button class="btn-secondary" aria-label="View accommodation history">View history</button>
+          </div>
+        </div>
+
+        <!-- Recorded Lectures Card -->
+        <div class="card mt-lg" aria-labelledby="recordings-heading">
+          <div class="acc-card-header">
+            <div>
+              <h3 id="recordings-heading">Recorded Lectures</h3>
+              <p class="mt-sm">Lecture recordings shared by your professors — available based on your accommodation plan.</p>
+            </div>
+            <span class="badge badge-blue">3 new</span>
+          </div>
+
+          <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:14px;font-style:italic;">
+            For students who experience conditions such as migraines, ADHD, or other disabilities that may affect in-person attendance or concentration, accessing recorded lectures is a recognized accommodation.<sup class="cite">[1]</sup> Instead of navigating long email exchanges, professors can provide recordings directly through UAccommodation.
+          </p>
+
+          <div class="lecture-list" role="list" aria-label="Available lecture recordings">
+            <div class="lecture-item" role="listitem">
+              <div class="lecture-icon" aria-hidden="true">🎬</div>
+              <div class="lecture-info">
+                <div class="lecture-title">HSS 3103 — Week 9: Social Model of Disability</div>
+                <div class="lecture-meta">Shared by Prof. Tremblay · March 18, 2025 · 1h 12m<br>Transcript available · Closed captions included</div>
+              </div>
+              <div class="lecture-actions">
+                <button class="btn-mini btn-mini-primary" aria-label="View recording for HSS 3103 Week 9">▶ View</button>
+                <button class="btn-mini" aria-label="Open transcript for HSS 3103 Week 9">📄 Transcript</button>
+              </div>
+            </div>
+            <div class="lecture-item" role="listitem">
+              <div class="lecture-icon" aria-hidden="true">🎬</div>
+              <div class="lecture-info">
+                <div class="lecture-title">BIO 2104 — Week 8: Neurological Pathways</div>
+                <div class="lecture-meta">Shared by Prof. Chen · March 12, 2025 · 58m<br>Transcript available · Closed captions included</div>
+              </div>
+              <div class="lecture-actions">
+                <button class="btn-mini btn-mini-primary" aria-label="View recording for BIO 2104 Week 8">▶ View</button>
+                <button class="btn-mini" aria-label="Open transcript for BIO 2104 Week 8">📄 Transcript</button>
+              </div>
+            </div>
+            <div class="lecture-item" role="listitem">
+              <div class="lecture-icon" aria-hidden="true">🎬</div>
+              <div class="lecture-info">
+                <div class="lecture-title">HSS 3103 — Week 8: Stigma and Disclosure</div>
+                <div class="lecture-meta">Shared by Prof. Tremblay · March 11, 2025 · 1h 4m<br>Transcript available · <span style="color:var(--accent3)">ASL version available</span></div>
+              </div>
+              <div class="lecture-actions">
+                <button class="btn-mini btn-mini-primary" aria-label="View recording for HSS 3103 Week 8">▶ View</button>
+                <button class="btn-mini" aria-label="Open transcript for HSS 3103 Week 8">📄 Transcript</button>
+              </div>
+            </div>
+          </div>
+          <p style="font-size:.75rem;color:var(--text-light);margin-top:14px;font-style:italic;">All recordings include closed captions. ASL versions are provided where available. Transcripts are downloadable. Recordings are only accessible to students with an approved lecture recording accommodation.</p>
+        </div>
+
+        <!-- Request Form Preview -->
+        <div class="card mt-lg" aria-labelledby="form-heading">
+          <h3 id="form-heading">Submit a new accommodation request</h3>
+          <p class="mb-md">Your student information is pre-filled automatically, so you can focus on what you need rather than paperwork.</p>
+
+          <fieldset class="form-preview" style="border:none;padding:0">
+            <legend class="sr-only">New accommodation request form</legend>
+
+            <label for="f-student">Student name</label>
+            <input class="form-field" id="f-student" type="text" value="Auto-filled from your university profile" disabled aria-describedby="f-student-hint" />
+            <span class="sr-only" id="f-student-hint">Pre-filled from your profile. Contact accessibility services to update.</span>
+
+            <label for="f-course">Course(s) affected</label>
+            <input class="form-field" id="f-course" type="text" placeholder="e.g. HSS 3103, BIO 2104…" />
+
+            <label for="f-type">Accommodation type</label>
+            <select class="form-field" id="f-type">
+              <option value="">Select an accommodation…</option>
+              <option>Extended exam time</option>
+              <option>Deadline flexibility</option>
+              <option>Lecture recordings</option>
+              <option>Quiet testing environment</option>
+              <option>Note-taking support</option>
+              <option>Other (describe below)</option>
+            </select>
+
+            <label for="f-reason">Additional context <span style="font-weight:300;color:var(--text-light)">(optional)</span></label>
+            <textarea class="form-field" id="f-reason" rows="3" placeholder="Optional: add any context that may help — you are not required to disclose your diagnosis. The accommodation letter shared with your professor will not include medical information."></textarea>
+
+            <div class="row mt-md">
+              <button class="btn-primary">Submit request</button>
+              <button class="btn-secondary">Save draft</button>
+            </div>
+          </fieldset>
+
+          <p class="mt-md" style="font-size:.78rem;color:var(--text-muted);">Accommodations are established under <a href="https://www.uottawa.ca/about-us/leadership-governance/policies-regulations/a-6-academic-accommodations" style="color:var(--accent2);text-decoration:underline" target="_blank" rel="noopener">Academic Regulation A-6</a>, the Ontario Human Rights Code, and the Accessibility for Ontarians with Disabilities Act (AODA). Your diagnosis is never shared with professors — only your specific accommodation measures.</p>
+        </div>
+      </div>
+
+      <!-- RIGHT: Tracker + Rights + Stats -->
+      <div>
+        <!-- Request Tracker -->
+        <div class="card" aria-labelledby="tracker-heading" style="overflow:visible">
+          <h3 id="tracker-heading">Request tracker</h3>
+          <p class="mb-md" style="font-size:.82rem;">Track the status of your current accommodation request.</p>
+
+          <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:20px">
+            <div style="font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);margin-bottom:4px">Current request</div>
+            <div style="font-weight:600;font-size:.9rem;color:var(--text)">Lecture Recordings — HSS 3103</div>
+            <div style="font-size:.75rem;color:var(--text-light);margin-top:2px">Submitted March 15, 2025 · Reference #ACC-2025-047</div>
+          </div>
+
+          <div class="timeline">
+            <div class="tl-item done">
+              <div class="tl-date">March 15, 2025</div>
+              <div class="tl-step">Request submitted</div>
+              <div class="tl-desc">Submitted through UAccommodation and received by Accessibility Services.</div>
+            </div>
+            <div class="tl-item done">
+              <div class="tl-date">March 17, 2025</div>
+              <div class="tl-step">Documentation received</div>
+              <div class="tl-desc">Supporting medical documentation has been reviewed and accepted.</div>
+            </div>
+            <div class="tl-item active">
+              <div class="tl-date">March 19, 2025 — In progress</div>
+              <div class="tl-step">CAM letter in preparation</div>
+              <div class="tl-desc">Your Confirmation of Accommodation Measures (CAM) letter is being prepared by Accessibility Services.</div>
+            </div>
+            <div class="tl-item pending">
+              <div class="tl-date">Pending</div>
+              <div class="tl-step">Professor notified via Ventus</div>
+              <div class="tl-desc">Once you confirm accommodations in your student portal, your professor will be notified automatically.</div>
+            </div>
+            <div class="tl-item pending">
+              <div class="tl-date">Pending</div>
+              <div class="tl-step">Accommodation active</div>
+              <div class="tl-desc">Recording access will be confirmed and visible in your Recorded Lectures tab.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rights & Policy Info -->
+        <div class="card mt-lg" style="background:var(--accent-soft);border-color:rgba(107,143,113,.25)" aria-labelledby="rights-heading">
+          <div style="font-size:1.5rem;margin-bottom:10px" aria-hidden="true">⚖️</div>
+          <h3 id="rights-heading">Your rights as a student</h3>
+          <p class="mt-sm">Under Academic Regulation A-6 and the Ontario Human Rights Code, the University of Ottawa is committed to providing reasonable and appropriate accommodations in a timely, respectful, and confidential manner to students with disabilities.</p>
+          <ul style="margin-top:12px;display:flex;flex-direction:column;gap:6px" role="list">
+            <li style="font-size:.82rem;color:var(--text-muted);display:flex;gap:8px;align-items:flex-start">
+              <span aria-hidden="true" style="color:var(--accent);margin-top:2px">✓</span>
+              <span>You are not required to disclose your diagnosis to access accommodations — your CAM letter shares only the accommodations established, not your medical information (Ontario Human Rights Code; uOttawa Academic Reg. A-6).</span>
+            </li>
+            <li style="font-size:.82rem;color:var(--text-muted);display:flex;gap:8px;align-items:flex-start">
+              <span aria-hidden="true" style="color:var(--accent);margin-top:2px">✓</span>
+              <span>All medical documentation provided remains confidential and is stored securely in Ventus (uOttawa Academic Accommodations Service).</span>
+            </li>
+            <li style="font-size:.82rem;color:var(--text-muted);display:flex;gap:8px;align-items:flex-start">
+              <span aria-hidden="true" style="color:var(--accent);margin-top:2px">✓</span>
+              <span>Professors have an obligation to protect student confidential information and treat all students with dignity and respect, as per Ontario Human Rights Code standards.</span>
+            </li>
+          </ul>
+          <p class="mt-md" style="font-size:.78rem;color:var(--text-muted)">Source: <a href="https://www.uottawa.ca/about-us/leadership-governance/policies-regulations/a-6-academic-accommodations" style="color:var(--accent2);text-decoration:underline" target="_blank" rel="noopener">uOttawa Academic Regulation A-6 — Academic Accommodations</a></p>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="card-sm card mt-lg" style="background:var(--surface2)">
+          <p class="mb-sm" style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-light)">This semester</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div>
+              <div style="font-family:var(--font-display);font-size:1.6rem;font-weight:500">4</div>
+              <div style="font-size:.75rem;color:var(--text-muted)">Active accommodations</div>
+            </div>
+            <div>
+              <div style="font-family:var(--font-display);font-size:1.6rem;font-weight:500">1</div>
+              <div style="font-size:.75rem;color:var(--text-muted)">Pending review</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider" aria-hidden="true"></div>
+
+<!-- ═══════════════════════════════════════
+     2. COMMUNICATION CENTRE
+════════════════════════════════════════ -->
+<section id="communication" aria-labelledby="comm-heading">
+  <div class="max-w">
+    <div class="section-label" aria-hidden="true" data-en="Feature 02" data-fr="Fonctionnalité 02">Feature 02</div>
+    <h2 id="comm-heading" data-en="Communication <em>Centre</em>" data-fr="Centre de <em>communication</em>">Communication <em>Centre</em></h2>
+    <p class="section-intro" data-en="Say what you need — without starting from scratch every time." data-fr="Dites ce dont vous avez besoin — sans repartir de zéro à chaque fois.">Say what you need — without starting from scratch every time.</p>
+
+    <div class="grid-2" style="gap:24px;margin-bottom:28px">
+      <!-- Message Thread -->
+      <div>
+        <div class="comm-layout" role="region" aria-label="Message thread interface">
+          <div class="comm-sidebar">
+            <div class="comm-sidebar-header" id="sidebar-heading">Conversations</div>
+            <ul class="thread-list" role="list" aria-labelledby="sidebar-heading">
+              <li class="thread-item active" role="listitem" tabindex="0" aria-current="true" aria-label="Active thread with Accessibility Services">
+                <div class="thread-meta">
+                  <div class="thread-name">Accessibility Services</div>
+                  <div class="thread-time">Today</div>
+                </div>
+                <div class="thread-preview">Your accommodation plan is confirmed for this term.</div>
+              </li>
+              <li class="thread-item" role="listitem" tabindex="0" aria-label="Thread with Prof. Tremblay — HSS 3103">
+                <div class="thread-meta">
+                  <div class="thread-name">Prof. Tremblay (HSS 3103)</div>
+                  <div class="thread-time">Mar 13</div>
+                </div>
+                <div class="thread-preview">Re: extended time for midterm</div>
+                <div class="unread-dot" role="status" aria-label="Unread messages"></div>
+              </li>
+              <li class="thread-item" role="listitem" tabindex="0" aria-label="Thread with Prof. Chen — BIO 2104">
+                <div class="thread-meta">
+                  <div class="thread-name">Prof. Chen (BIO 2104)</div>
+                  <div class="thread-time">Mar 10</div>
+                </div>
+                <div class="thread-preview">Lecture recording access confirmed</div>
+              </li>
+              <li class="thread-item" role="listitem" tabindex="0">
+                <div class="thread-meta">
+                  <div class="thread-name">Student Wellness</div>
+                  <div class="thread-time">Mar 8</div>
+                </div>
+                <div class="thread-preview">Wellness Lounge study room available</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="comm-main" role="region" aria-label="Message thread">
+            <div class="comm-header">
+              <div class="avatar" style="background:var(--accent)" aria-hidden="true">AS</div>
+              <div>
+                <div style="font-weight:600;font-size:.9rem">Accessibility Services</div>
+                <div style="font-size:.75rem;color:var(--text-muted)">uOttawa · Usually responds within 1–2 business days</div>
+              </div>
+            </div>
+
+            <div class="messages" role="log" aria-live="polite" aria-label="Messages">
+              <div>
+                <div class="msg-label">Accessibility Services · March 10</div>
+                <div class="msg msg-received" role="note">
+                  Hi — we have received your documentation and your accommodation plan is being finalized. You will receive your Confirmation of Accommodation Measures (CAM) letter within the next few business days.
+                </div>
+              </div>
+              <div>
+                <div class="msg-label" style="text-align:right">You · March 11</div>
+                <div class="msg msg-sent" role="note">
+                  Thank you. Will the CAM letter be sent to my professors automatically, or do I need to share it myself?
+                </div>
+              </div>
+              <div>
+                <div class="msg-label">Accessibility Services · March 12</div>
+                <div class="msg msg-received">
+                  Your professors will receive access through Ventus once you confirm the accommodations for each course in your student portal. You remain in control of which accommodations are visible for which course.
+                </div>
+              </div>
+            </div>
+
+            <div class="msg-input-area" role="form" aria-label="Send a message">
+              <label for="msg-box" class="sr-only">Type a message</label>
+              <textarea class="msg-input" id="msg-box" placeholder="Type a message…" rows="1" aria-label="Message input"></textarea>
+              <button class="btn-send" aria-label="Send message">Send</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Templates -->
+      <div>
+        <div class="card" style="height:100%" aria-labelledby="templates-heading">
+          <h3 id="templates-heading">Message templates</h3>
+          <p class="mb-md">No starting from scratch. Pre-written, accommodation-aware templates that take the stress out of difficult emails.</p>
+
+          <div class="template-grid" role="list" aria-label="Message template options">
+            <div class="template-item" role="listitem" tabindex="0" aria-label="Extension request template">
+              <div class="icon" aria-hidden="true">📅</div>
+              <div>
+                <div class="template-name">Extension request</div>
+                <div class="template-desc">Professional, concise, accommodation-aware</div>
+              </div>
+            </div>
+            <div class="template-item" role="listitem" tabindex="0" aria-label="Missed class template">
+              <div class="icon" aria-hidden="true">🏫</div>
+              <div>
+                <div class="template-name">Missed class notice</div>
+                <div class="template-desc">Brief and symptom-neutral</div>
+              </div>
+            </div>
+            <div class="template-item" role="listitem" tabindex="0" aria-label="Recording access request template">
+              <div class="icon" aria-hidden="true">🎙️</div>
+              <div>
+                <div class="template-name">Recording access request</div>
+                <div class="template-desc">References existing accommodation</div>
+              </div>
+            </div>
+            <div class="template-item" role="listitem" tabindex="0" aria-label="Participation flexibility request template">
+              <div class="icon" aria-hidden="true">🤝</div>
+              <div>
+                <div class="template-name">Participation flexibility</div>
+                <div class="template-desc">For anxiety or chronic fatigue flares</div>
+              </div>
+            </div>
+            <div class="template-item" role="listitem" tabindex="0" aria-label="Follow-up on accommodation implementation template">
+              <div class="icon" aria-hidden="true">🔄</div>
+              <div>
+                <div class="template-name">Follow-up on implementation</div>
+                <div class="template-desc">Politely checks on faculty action</div>
+              </div>
+            </div>
+            <div class="template-item" role="listitem" tabindex="0" aria-label="Escalation to accessibility services template">
+              <div class="icon" aria-hidden="true">🏥</div>
+              <div>
+                <div class="template-name">Escalate to Accessibility Services</div>
+                <div class="template-desc">When accommodations aren't being honoured</div>
+              </div>
+            </div>
+          </div>
+
+          <p class="mt-lg" style="font-size:.82rem;color:var(--text-muted);font-style:italic;">Templates make it easier to communicate about accommodations clearly and without stress.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider" aria-hidden="true"></div>
+
+<!-- ═══════════════════════════════════════
+     3. PERSONALIZED SUPPORT
+════════════════════════════════════════ -->
+<section id="support" aria-labelledby="support-heading">
+  <div class="max-w">
+    <div class="section-label" aria-hidden="true" data-en="Feature 03" data-fr="Fonctionnalité 03">Feature 03</div>
+    <h2 id="support-heading" data-en="Personalized <em>Support</em>" data-fr="Soutien <em>personnalisé</em>">Personalized <em>Support</em></h2>
+    <p class="section-intro" data-en="Support that fits you — not the other way around." data-fr="Un soutien qui s'adapte à vous — et non l'inverse.">Support that fits you — not the other way around.</p>
+
+    <div class="condition-tabs" role="tablist" aria-label="Select a condition or challenge to view relevant supports">
+      <button class="cond-tab active" role="tab" aria-selected="true" aria-controls="panel-adhd" id="tab-adhd" data-panel="adhd" data-en="🧠 ADHD" data-fr="🧠 TDAH">🧠 ADHD</button>
+      <button class="cond-tab" role="tab" aria-selected="false" aria-controls="panel-dyslexia" id="tab-dyslexia" data-panel="dyslexia" data-en="📖 Dyslexia" data-fr="📖 Dyslexie">📖 Dyslexia</button>
+      <button class="cond-tab" role="tab" aria-selected="false" aria-controls="panel-migraine" id="tab-migraine" data-panel="migraine" data-en="💡 Migraines" data-fr="💡 Migraines">💡 Migraines</button>
+      <button class="cond-tab" role="tab" aria-selected="false" aria-controls="panel-ocd" id="tab-ocd" data-panel="ocd" data-en="🔁 OCD" data-fr="🔁 TOC">🔁 OCD</button>
+      <button class="cond-tab" role="tab" aria-selected="false" aria-controls="panel-anxiety" id="tab-anxiety" data-panel="anxiety" data-en="🌿 Anxiety / Depression" data-fr="🌿 Anxiété / Dépression">🌿 Anxiety / Depression</button>
+    </div>
+
+    <!-- ADHD Panel -->
+    <div class="support-panel active" id="panel-adhd" role="tabpanel" aria-labelledby="tab-adhd">
+      <div class="support-grid">
+        <div class="support-card">
+          <div class="support-card-icon" style="background:var(--accent-soft)" aria-hidden="true">⏳</div>
+          <h4>Extended time on tests</h4>
+          <p>Students with ADHD already report time management as extremely challenging.<sup class="cite">[1]</sup> Extended exam time is a well-documented, approved accommodation under uOttawa Reg. A-6.</p>
+        </div>
+        <div class="support-card">
+          <div class="support-card-icon" style="background:var(--accent2-soft)" aria-hidden="true">📋</div>
+          <h4>Assignment chunking support</h4>
+          <p>Smaller steps. Less overwhelm. Supports executive function difficulties common in ADHD.</p>
+        </div>
+        <div class="support-card">
+          <div class="support-card-icon" style="background:var(--accent3-soft)" aria-hidden="true">🎧</div>
+          <h4>Low-distraction testing</h4>
+          <p>Large class sizes and background noise make it difficult to focus and retain information.<sup class="cite">[1]</sup> A quieter exam space makes a real difference in results.</p>
+        </div>
+        <div class="support-card">
+          <div class="support-card-icon" style="background:var(--warn-soft)" aria-hidden="true">🔔</div>
+          <h4>Flexible deadline reminders</h4>
+          <p>Automated reminders and modest flexibility — without lowering standards.</p>
+        </div>
+      </div>
+      <div class="rights-box mt-lg" role="note">
+        <div class="rights-box-icon" aria-hidden="true">📜</div>
+        <div>
+          <h4>What you may be entitled to</h4>
+          <p>Under Reg. A-6 and the Ontario Human Rights Code, uOttawa must provide reasonable accommodations. Your diagnosis is never shared — only your specific measures.</p>
+          <p class="mt-sm" style="font-size:.78rem;"><a href="https://www.uottawa.ca/study/academic-support/accommodation-services-available" style="color:var(--accent2);text-decoration:underline" target="_blank" rel="noopener">Academic Accommodations Service — uOttawa</a></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dyslexia Panel -->
+    <div class="support-panel" id="panel-dyslexia" role="tabpanel" aria-labelledby="tab-dyslexia">
+      <div class="support-grid">
+        <div class="support-card">
+          <div class="support-card-icon" style="background:var(--accent-soft)" aria-hidden="true">🖥️</div>
+          <h4>Text-to-speech tools</h4>
+          <p>Screen readers and text-to-speech tools reduce reading barriers. uOttawa's ATMC can help you get set up.</p>
+        </div>
+        <div class="support-card">
+          <div class="support-card-icon" style="background:var(--accent2-soft)" aria-hidden="true">📝</div>
+          <h4>Alternative format materials</h4>
+          <p>Students with dyslexia are often disadvantaged by the strong emphasis on written language in universities.<sup class="cite">[1]</sup> Course materials in alternative formats address this directly.</p>
+        </div>
+        <div class="support-card">
+          <div class="support-card-icon" style="background:var(--accent3-soft)" aria-hidden="true">📚</div>
+          <h4>Note-taking support</h4>
+          <p>Less cognitive load. Listening without juggling note-taking at the same time.</p>
+        </div>
+        <div class="support-card">
+          <div class="support-card-icon" style="background:var(--warn-soft)" aria-hidden="true">⏱️</div>
+          <h4>Alternative assessment options</h4>
+          <p>Traditional assessment methods can be poor reflections of students' true abilities.<sup class="cite">[1]</sup> Oral or take-home formats may better reflect your knowledge.</p>
+        </div>
+      </div>
+      <div class="rights-box mt-lg" role="note">
+        <div class="rights-box-icon" aria-hidden="true">📜</div>
+        <div>
+          <h4>What you may be entitled to</h4>
+          <p>Under Reg. A-6 and the Ontario Human Rights Code, students with dyslexia are entitled to alternative formats and assessment adjustments. Contact the Academic Accommodations Service to register.</p>
+          <p class="mt-sm" style="font-size:.78rem;"><a href="https://www.uottawa.ca/study/academic-support/accommodation-services-available" style="color:var(--accent2);text-decoration:underline" target="_blank" rel="noopener">Academic Accommodations Service — uOttawa</a></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Migraines Panel -->
+    <div class="support-panel" id="panel-migraine" role="tabpanel" aria-labelledby="tab-migraine">
+      <div class="support-grid">
+        <div class="support-card">
+          <div class="support-card-icon" style="background:var(--accent-soft)" aria-hidden="true">💡</div>
+          <h4>Lighting accommodations</h4>
+          <p>Bright lighting may trigger migraine flare-ups.<sup class="cite">[2]</sup> Lighting adjustments in classrooms and exam rooms can be arranged through Accessibility Services.</p>
+        </div>
+        <div class="support-card">
+          <div class="support-card-icon" style="background:var(--accent2-soft)" aria-hidden="true">📅</div>
+          <h4>Flexible attendance and deadlines</h4>
+          <p>Migraines are sudden and unpredictable — attendance policies intensify barriers when students are penalized for absences caused by their disability rather than a perceived lack of effort.<sup class="cite">[1]</sup></p>
+        </div>
+        <div class="support-card">
+          <div class="support-card-icon" style="background:var(--accent3-soft)" aria-hidden="true">🎙️</div>
+          <h4>Recorded lecture access</h4>
+          <p>A student experiencing chronic migraines who requires access to recorded lectures can submit their specific accommodation request through the app — instead of navigating long email exchanges.<sup class="cite">[1]</sup></p>
+        </div>
+        <div class="support-card">
+          <div class="support-card-icon" style="background:var(--warn-soft)" aria-hidden="true">📝</div>
+          <h4>Alternative exam arrangements</h4>
+          <p>Migraines can also impact a student's financial well-being, limiting their ability to work and adding expenses.<sup class="cite">[3]</sup> Alternative exam arrangements reduce additional academic pressure during flare-ups.</p>
+        </div>
+      </div>
+      <div class="rights-box mt-lg" role="note">
+        <div class="rights-box-icon" aria-hidden="true">📜</div>
+        <div>
+          <h4>What you may be entitled to</h4>
+          <p>Chronic migraines are a recognized disability under the Ontario Human Rights Code. Under uOttawa Reg. A-6, you are entitled to confidential accommodations without disclosing your diagnosis to professors.</p>
+          <p class="mt-sm" style="font-size:.78rem;"><a href="https://www.uottawa.ca/study/academic-support/accommodation-services-available" style="color:var(--accent2);text-decoration:underline" target="_blank" rel="noopener">Academic Accommodations Service — uOttawa</a></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- OCD Panel -->
+    <div class="support-panel" id="panel-ocd" role="tabpanel" aria-labelledby="tab-ocd">
+      <div class="support-grid">
+        <div class="support-card">
+          <div class="support-card-icon" style="background:var(--accent-soft)" aria-hidden="true">⏱️</div>
+          <h4>Extended time on assessments</h4>
+          <p>Students with OCD may struggle with submitting coursework or exams on time due to symptoms that interfere with their ability to do so.<sup class="cite">[4]</sup> Timed evaluations can act as a trigger for OCD symptoms.</p>
+        </div>
+        <div class="support-card">
+          <div class="support-card-icon" style="background:var(--accent2-soft)" aria-hidden="true">🤝</div>
+          <h4>Flexible submission policies</h4>
+          <p>Anxious thoughts and compulsive behaviours impact productivity.<sup class="cite">[4]</sup> Flexible submission supports acknowledge that disability is produced by systemic barriers, not by the individual.</p>
+        </div>
+        <div class="support-card">
+          <div class="support-card-icon" style="background:var(--accent3-soft)" aria-hidden="true">💬</div>
+          <h4>Mental health support</h4>
+          <p>People with OCD often feel alone and may socially withdraw.<sup class="cite">[4]</sup> Access to wellness resources and peer support through the Wellness Lounge can help.</p>
+        </div>
+        <div class="support-card">
+          <div class="support-card-icon" style="background:var(--warn-soft)" aria-hidden="true">🔒</div>
+          <h4>Private accommodation process</h4>
+          <p>Students with OCD are reluctant to ask for help out of fear of stigmatizing attitudes.<sup class="cite">[4]</sup> UAccommodation provides a private, low-judgment way to request support.</p>
+        </div>
+      </div>
+      <div class="rights-box mt-lg" role="note">
+        <div class="rights-box-icon" aria-hidden="true">📜</div>
+        <div>
+          <h4>What you may be entitled to</h4>
+          <p>OCD is recognized under the Ontario Human Rights Code. Under Reg. A-6, you receive confidential accommodations. No diagnosis disclosure to professors — ever.</p>
+          <p class="mt-sm" style="font-size:.78rem;"><a href="https://www.uottawa.ca/study/academic-support/accommodation-services-available" style="color:var(--accent2);text-decoration:underline" target="_blank" rel="noopener">Academic Accommodations Service — uOttawa</a></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Anxiety / Depression Panel -->
+    <div class="support-panel" id="panel-anxiety" role="tabpanel" aria-labelledby="tab-anxiety">
+      <div class="support-grid">
+        <div class="support-card">
+          <div class="support-card-icon" style="background:var(--accent-soft)" aria-hidden="true">🧘</div>
+          <h4>Wellness and mental health support</h4>
+          <p>Student Wellness services at uOttawa offer counselling, peer support, and wellness programming. Access them through the Wellness Lounge or Student Health Services.</p>
+        </div>
+        <div class="support-card">
+          <div class="support-card-icon" style="background:var(--accent2-soft)" aria-hidden="true">📅</div>
+          <h4>Deadline flexibility</h4>
+          <p>Fluctuating symptoms can make it difficult to anticipate when you will be able to work effectively or meet deadlines.<sup class="cite">[1]</sup> Flexible deadline accommodations acknowledge this reality.</p>
+        </div>
+        <div class="support-card">
+          <div class="support-card-icon" style="background:var(--accent3-soft)" aria-hidden="true">🖥️</div>
+          <h4>Online and hybrid access</h4>
+          <p>Online classes allow flexibility for students with invisible disabilities who are unable to attend in person — though excessive screen time may also intensify some symptoms.<sup class="cite">[2]</sup></p>
+        </div>
+        <div class="support-card">
+          <div class="support-card-icon" style="background:var(--warn-soft)" aria-hidden="true">💬</div>
+          <h4>Peer support and community</h4>
+          <p>The Wellness Lounge hosts free drop-in peer helper sessions open to all students.</p>
+        </div>
+      </div>
+      <div class="rights-box mt-lg" role="note">
+        <div class="rights-box-icon" aria-hidden="true">📜</div>
+        <div>
+          <h4>What you may be entitled to</h4>
+          <p>Anxiety and depression are recognized under the Ontario Human Rights Code. Under Reg. A-6, you get confidential accommodations. No diagnosis disclosure to professors — ever.</p>
+          <p class="mt-sm" style="font-size:.78rem;"><a href="https://www.uottawa.ca/campus-life/health-wellness/wellness-lounge" style="color:var(--accent2);text-decoration:underline" target="_blank" rel="noopener">Wellness Lounge — uOttawa</a> &nbsp;·&nbsp; <a href="https://www.uottawa.ca/study/academic-support/accommodation-services-available" style="color:var(--accent2);text-decoration:underline" target="_blank" rel="noopener">Academic Accommodations Service</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider" aria-hidden="true"></div>
+
+<!-- ═══════════════════════════════════════
+     4. CALM SPACES
+════════════════════════════════════════ -->
+<section id="spaces" aria-labelledby="spaces-heading">
+  <div class="max-w">
+    <div class="section-label" aria-hidden="true" data-en="Feature 04" data-fr="Fonctionnalité 04">Feature 04</div>
+    <h2 id="spaces-heading" data-en="Calm <em>Spaces</em>" data-fr="Espaces <em>calmes</em>">Calm <em>Spaces</em></h2>
+    <p class="section-intro" data-en="Spaces that work for your body and your brain." data-fr="Des espaces adaptés à votre corps et à votre esprit.">Spaces that work for your body and your brain.</p>
+
+    <!-- Calm spaces illustrative image -->
+    <div class="section-img-wrap" role="img" aria-label="A quiet, softly lit reading room representing a low-stimulation campus space">
+      <svg viewBox="0 0 1200 220" xmlns="http://www.w3.org/2000/svg" width="1200" height="220" style="width:100%;height:220px;display:block" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#e8f0e8"/>
+            <stop offset="100%" stop-color="#f0e8e0"/>
+          </linearGradient>
+        </defs>
+        <rect width="1200" height="220" fill="url(#sbg)"/>
+        <ellipse cx="300" cy="90" rx="220" ry="120" fill="rgba(255,240,200,0.20)"/>
+        <ellipse cx="900" cy="100" rx="200" ry="110" fill="rgba(220,232,240,0.25)"/>
+        <rect x="0" y="180" width="1200" height="40" fill="#d4c5b5" opacity=".5"/>
+        <rect x="80" y="140" width="90" height="14" rx="6" fill="#a07840" opacity=".7"/>
+        <rect x="80" y="100" width="14" height="54" rx="6" fill="#a07840" opacity=".7"/>
+        <rect x="80" y="100" width="90" height="14" rx="6" fill="#c89a5a" opacity=".6"/>
+        <rect x="156" y="100" width="14" height="54" rx="6" fill="#a07840" opacity=".7"/>
+        <rect x="84" y="126" width="82" height="14" rx="4" fill="#dce8f0" opacity=".8"/>
+        <rect x="185" y="155" width="40" height="8" rx="3" fill="#b8966a" opacity=".7"/>
+        <rect x="200" y="115" width="6" height="40" fill="#c8b49a" opacity=".6"/>
+        <ellipse cx="203" cy="112" rx="18" ry="10" fill="rgba(255,220,140,0.5)"/>
+        <rect x="40" y="140" width="8" height="42" rx="2" fill="#8a6a40"/>
+        <ellipse cx="44" cy="138" rx="20" ry="16" fill="#6b8f71" opacity=".75"/>
+        <ellipse cx="34" cy="146" rx="12" ry="10" fill="#5a7d60" opacity=".65"/>
+        <rect x="440" y="160" width="320" height="10" rx="3" fill="#b8966a" opacity=".7"/>
+        <rect x="460" y="140" width="10" height="20" rx="2" fill="#9e2a2b" opacity=".5"/>
+        <rect x="474" y="136" width="8" height="24" rx="2" fill="#5c7a94" opacity=".6"/>
+        <rect x="486" y="142" width="12" height="18" rx="2" fill="#a07840" opacity=".6"/>
+        <rect x="502" y="138" width="8" height="22" rx="2" fill="#6b8f71" opacity=".6"/>
+        <rect x="560" y="143" width="70" height="17" rx="2" fill="#d4cfc8"/>
+        <rect x="560" y="158" width="70" height="4" rx="1" fill="#b0a49e"/>
+        <rect x="680" y="138" width="7" height="24" rx="2" fill="#8a6a40"/>
+        <ellipse cx="683" cy="135" rx="18" ry="14" fill="#6b8f71" opacity=".7"/>
+        <rect x="880" y="145" width="80" height="12" rx="5" fill="#c89a5a" opacity=".6"/>
+        <rect x="880" y="110" width="12" height="47" rx="5" fill="#a07840" opacity=".7"/>
+        <rect x="948" y="110" width="12" height="47" rx="5" fill="#a07840" opacity=".7"/>
+        <rect x="880" y="110" width="80" height="12" rx="5" fill="#b8966a" opacity=".55"/>
+        <rect x="884" y="122" width="72" height="13" rx="3" fill="#dce8f0" opacity=".7"/>
+        <rect x="1100" y="80" width="90" height="100" rx="4" fill="#c8b49a" opacity=".5"/>
+        <rect x="1108" y="88" width="7" height="84" rx="2" fill="#9e2a2b" opacity=".55"/>
+        <rect x="1119" y="88" width="6" height="84" rx="2" fill="#5c7a94" opacity=".55"/>
+        <rect x="1129" y="88" width="9" height="84" rx="2" fill="#6b8f71" opacity=".55"/>
+        <rect x="1142" y="88" width="6" height="84" rx="2" fill="#a07840" opacity=".55"/>
+        <rect x="1152" y="88" width="8" height="84" rx="2" fill="#786c68" opacity=".5"/>
+        <rect x="1164" y="88" width="7" height="84" rx="2" fill="#c89a5a" opacity=".5"/>
+        <ellipse cx="600" cy="30" rx="80" ry="20" fill="rgba(107,143,113,0.07)"/>
+        <ellipse cx="900" cy="20" rx="60" ry="15" fill="rgba(107,143,113,0.06)"/>
+        <text x="600" y="212" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="rgba(120,108,104,0.5)" font-style="italic">University of Ottawa — illustrative campus spaces</text>
+      </svg>
+      <div class="img-caption" data-en="Illustration of a quiet, softly lit campus reading room with warm wooden furniture and natural elements — representing low-stimulation accessible spaces at uOttawa." data-fr="Illustration d'une salle de lecture calme et doucement éclairée avec du mobilier en bois chaud — représentant les espaces accessibles et apaisants du campus de l'Université d'Ottawa.">
+        Illustration of a quiet, softly lit campus reading room with warm wooden furniture and natural elements — representing low-stimulation accessible spaces at uOttawa.
+      </div>
+    </div>
+
+    <!-- Filter chips -->
+    <div class="filter-bar" role="group" aria-label="Filter spaces by type" style="margin-top:24px">
+      <button class="chip active" aria-pressed="true" data-en="All spaces" data-fr="Tous les espaces">All spaces</button>
+      <button class="chip" aria-pressed="false" data-en="🤫 Quiet zones" data-fr="🤫 Zones silencieuses">🤫 Quiet zones</button>
+      <button class="chip" aria-pressed="false" data-en="💡 Low light" data-fr="💡 Lumière tamisée">💡 Low light</button>
+      <button class="chip" aria-pressed="false" data-en="🌿 Scent-free" data-fr="🌿 Sans parfum">🌿 Scent-free</button>
+      <button class="chip" aria-pressed="false" data-en="♿ Accessible" data-fr="♿ Accessible">♿ Accessible</button>
+      <button class="chip" aria-pressed="false" data-en="🧘 Wellness" data-fr="🧘 Bien-être">🧘 Wellness</button>
+    </div>
+
+    <!-- Campus Map -->
+    <div style="margin-bottom:28px;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow)">
+      <div style="padding:12px 16px;background:var(--surface2);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:600;color:var(--text-muted)">
+        <span aria-hidden="true">🗺️</span>
+        University of Ottawa — Main Campus
+        <a href="https://www.uottawa.ca/about-us/administration-services/facilities/campus-maps" target="_blank" rel="noopener" style="margin-left:auto;font-weight:500;color:var(--accent2);font-size:.78rem;">Full campus map ↗</a>
+      </div>
+      <iframe
+        title="University of Ottawa Main Campus Map"
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2800.5!2d-75.6830!3d45.4231!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4cce05b25f5113af%3A0x8a6a85f8b5cce994!2sUniversity%20of%20Ottawa!5e0!3m2!1sen!2sca!4v1"
+        width="100%"
+        height="420"
+        style="border:0;display:block"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        aria-label="Interactive Google Map showing University of Ottawa main campus">
+      </iframe>
+    </div>
+
+    <!-- Space cards -->
+    <div class="grid-3" role="list" aria-label="Available calm and accessible spaces on campus">
+      <div class="space-card" role="listitem">
+        <div class="space-img" role="img" aria-label="Morisset Library fourth floor — quiet study space with desk dividers">
+          <svg viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" aria-hidden="true">
+            <rect width="360" height="160" fill="#eee8e0"/>
+            <!-- floor -->
+            <rect x="0" y="130" width="360" height="30" fill="#d4c9bc"/>
+            <!-- back wall with shelves -->
+            <rect x="0" y="0" width="360" height="130" fill="#f0ebe4"/>
+            <!-- bookshelf units along back -->
+            <rect x="10" y="20" width="40" height="110" rx="2" fill="#c8a96e" opacity=".7"/>
+            <rect x="14" y="30" width="32" height="6" rx="1" fill="#9e2a2b" opacity=".6"/>
+            <rect x="14" y="40" width="32" height="6" rx="1" fill="#5c7a94" opacity=".6"/>
+            <rect x="14" y="50" width="32" height="6" rx="1" fill="#6b8f71" opacity=".6"/>
+            <rect x="14" y="60" width="32" height="6" rx="1" fill="#a07840" opacity=".6"/>
+            <rect x="14" y="70" width="32" height="6" rx="1" fill="#9e2a2b" opacity=".5"/>
+            <rect x="14" y="80" width="32" height="6" rx="1" fill="#5c7a94" opacity=".5"/>
+            <rect x="14" y="90" width="32" height="6" rx="1" fill="#786c68" opacity=".5"/>
+            <rect x="14" y="100" width="32" height="6" rx="1" fill="#6b8f71" opacity=".5"/>
+            <rect x="56" y="20" width="40" height="110" rx="2" fill="#c8a96e" opacity=".65"/>
+            <rect x="60" y="30" width="32" height="6" rx="1" fill="#5c7a94" opacity=".6"/>
+            <rect x="60" y="40" width="32" height="6" rx="1" fill="#9e2a2b" opacity=".6"/>
+            <rect x="60" y="50" width="32" height="6" rx="1" fill="#a07840" opacity=".6"/>
+            <rect x="60" y="60" width="32" height="6" rx="1" fill="#6b8f71" opacity=".5"/>
+            <rect x="60" y="70" width="32" height="6" rx="1" fill="#786c68" opacity=".5"/>
+            <rect x="60" y="80" width="32" height="6" rx="1" fill="#9e2a2b" opacity=".5"/>
+            <rect x="60" y="90" width="32" height="6" rx="1" fill="#5c7a94" opacity=".5"/>
+            <!-- desk row with dividers -->
+            <rect x="120" y="85" width="220" height="45" rx="3" fill="#d4b896" opacity=".8"/>
+            <!-- dividers -->
+            <rect x="165" y="72" width="3" height="58" rx="1" fill="#b89060" opacity=".7"/>
+            <rect x="215" y="72" width="3" height="58" rx="1" fill="#b89060" opacity=".7"/>
+            <rect x="265" y="72" width="3" height="58" rx="1" fill="#b89060" opacity=".7"/>
+            <rect x="315" y="72" width="3" height="58" rx="1" fill="#b89060" opacity=".7"/>
+            <!-- desk lamp -->
+            <rect x="133" y="72" width="4" height="14" rx="1" fill="#786c68"/>
+            <ellipse cx="135" cy="70" rx="10" ry="5" fill="#f5e890" opacity=".7"/>
+            <!-- laptop screen silhouette -->
+            <rect x="175" y="78" width="26" height="18" rx="2" fill="#5c7a94" opacity=".5"/>
+            <rect x="172" y="95" width="32" height="3" rx="1" fill="#786c68" opacity=".4"/>
+            <!-- person silhouette -->
+            <ellipse cx="145" cy="74" rx="9" ry="9" fill="#c8a96e" opacity=".5"/>
+            <rect x="136" y="83" width="18" height="20" rx="4" fill="#786c68" opacity=".35"/>
+            <!-- window light -->
+            <rect x="290" y="10" width="60" height="80" rx="3" fill="#dce8f0" opacity=".6"/>
+            <line x1="320" y1="10" x2="320" y2="90" stroke="#b0c4d4" stroke-width="1.5"/>
+            <line x1="290" y1="50" x2="350" y2="50" stroke="#b0c4d4" stroke-width="1.5"/>
+            <!-- label -->
+            <text x="180" y="152" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#786c68" font-style="italic">Morisset Library — 4th Floor</text>
+          </svg>
+        </div>
+        <div class="space-body">
+          <div class="space-name">Morisset Library — 4th Floor</div>
+          <p>A quiet study space with desk seating and privacy dividers. Study rooms can be booked through the library system.</p>
+          <div class="space-attrs" aria-label="Space features">
+            <span class="space-attr">🤫 Quiet</span>
+            <span class="space-attr">♿ Accessible</span>
+            <span class="space-attr">🔌 Power outlets</span>
+          </div>
+          <div style="font-size:.75rem;color:var(--text-muted);margin-top:8px">Check <a href="https://www.uottawa.ca/library/services/accessibility" style="color:var(--accent2)" target="_blank" rel="noopener">uOttawa Library Accessibility</a> for accessible study room booking</div>
+        </div>
+      </div>
+
+      <div class="space-card" role="listitem">
+        <div class="space-img" role="img" aria-label="Wellness Lounge bookable study rooms including a Plant Room and Light Therapy Room">
+          <svg viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" aria-hidden="true">
+            <rect width="360" height="160" fill="#e8f0e4"/>
+            <rect x="0" y="125" width="360" height="35" fill="#d0dcc8"/>
+            <!-- back wall -->
+            <rect x="0" y="0" width="360" height="125" fill="#f2f7ef"/>
+            <!-- large window with warm light -->
+            <rect x="220" y="10" width="120" height="100" rx="4" fill="#fff8e8" opacity=".85"/>
+            <rect x="278" y="10" width="3" height="100" fill="#d4c8b0" opacity=".5"/>
+            <rect x="220" y="55" width="120" height="3" fill="#d4c8b0" opacity=".5"/>
+            <!-- light rays -->
+            <polygon points="220,10 280,10 220,60" fill="#ffe090" opacity=".15"/>
+            <!-- plants - large -->
+            <rect x="20" y="80" width="10" height="45" rx="3" fill="#8a6a40"/>
+            <ellipse cx="25" cy="78" rx="28" ry="22" fill="#5a8a5a" opacity=".8"/>
+            <ellipse cx="12" cy="88" rx="16" ry="13" fill="#4a7a4a" opacity=".7"/>
+            <ellipse cx="40" cy="85" rx="18" ry="14" fill="#6a9a6a" opacity=".7"/>
+            <!-- plants - small -->
+            <rect x="80" y="100" width="6" height="25" rx="2" fill="#8a6a40"/>
+            <ellipse cx="83" cy="98" rx="14" ry="11" fill="#6b8f71" opacity=".8"/>
+            <rect x="100" y="108" width="5" height="17" rx="2" fill="#8a6a40"/>
+            <ellipse cx="102" cy="106" rx="10" ry="8" fill="#5a7d60" opacity=".75"/>
+            <!-- couch / lounge seating -->
+            <rect x="140" y="95" width="120" height="30" rx="6" fill="#c8b49a" opacity=".8"/>
+            <rect x="140" y="88" width="120" height="12" rx="5" fill="#b8a08a" opacity=".8"/>
+            <rect x="140" y="88" width="12" height="37" rx="4" fill="#b8a08a" opacity=".8"/>
+            <rect x="248" y="88" width="12" height="37" rx="4" fill="#b8a08a" opacity=".8"/>
+            <!-- cushions -->
+            <ellipse cx="175" cy="95" rx="18" ry="8" fill="#a07840" opacity=".45"/>
+            <ellipse cx="225" cy="95" rx="18" ry="8" fill="#9e2a2b" opacity=".25"/>
+            <!-- light therapy lamp glow -->
+            <rect x="305" y="50" width="40" height="60" rx="6" fill="#fff8e0" opacity=".9" stroke="#d4c8a0" stroke-width="1"/>
+            <ellipse cx="325" cy="55" rx="14" ry="8" fill="#ffe090" opacity=".7"/>
+            <rect x="322" y="63" width="6" height="47" rx="2" fill="#c8b49a" opacity=".6"/>
+            <text x="180" y="152" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#5a7d60" font-style="italic">Wellness Lounge — Plant &amp; Light Therapy Rooms</text>
+          </svg>
+        </div>
+        <div class="space-body">
+          <div class="space-name">Wellness Lounge — Bookable Study Rooms</div>
+          <p>Three bookable study rooms including a Light Therapy Room and a Plant Room. Free drop-in wellness activities and peer support available. uOttawa Card required.</p>
+          <div class="space-attrs">
+            <span class="space-attr">🌿 Wellness</span>
+            <span class="space-attr">💡 Calming light</span>
+            <span class="space-attr">💬 Peer support</span>
+          </div>
+          <div style="font-size:.75rem;color:var(--text-muted);margin-top:8px"><a href="https://www.uottawa.ca/campus-life/health-wellness/wellness-lounge" style="color:var(--accent2)" target="_blank" rel="noopener">Wellness Lounge — uOttawa</a> · uOttawa Card required</div>
+        </div>
+      </div>
+
+      <div class="space-card" role="listitem">
+        <div class="space-img" role="img" aria-label="Library accessible individual study rooms with ergonomic chairs and adjustable lighting">
+          <svg viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" aria-hidden="true">
+            <rect width="360" height="160" fill="#eceef4"/>
+            <rect x="0" y="128" width="360" height="32" fill="#d4d8e4"/>
+            <!-- room walls -->
+            <rect x="0" y="0" width="360" height="128" fill="#f4f5f9"/>
+            <!-- dual monitors -->
+            <rect x="100" y="60" width="55" height="38" rx="3" fill="#2a3a5c" opacity=".8"/>
+            <rect x="121" y="98" width="13" height="6" rx="1" fill="#786c68" opacity=".5"/>
+            <rect x="115" y="104" width="25" height="3" rx="1" fill="#786c68" opacity=".4"/>
+            <rect x="168" y="58" width="58" height="40" rx="3" fill="#2a3a5c" opacity=".8"/>
+            <rect x="190" y="98" width="14" height="6" rx="1" fill="#786c68" opacity=".5"/>
+            <rect x="183" y="104" width="28" height="3" rx="1" fill="#786c68" opacity=".4"/>
+            <!-- screen glow -->
+            <rect x="103" y="63" width="49" height="32" rx="2" fill="#dce8f0" opacity=".6"/>
+            <rect x="171" y="61" width="52" height="34" rx="2" fill="#dce8f0" opacity=".55"/>
+            <!-- height-adjustable desk -->
+            <rect x="80" y="107" width="200" height="12" rx="3" fill="#c8a96e" opacity=".85"/>
+            <rect x="95" y="119" width="10" height="15" rx="2" fill="#a07840" opacity=".7"/>
+            <rect x="255" y="119" width="10" height="15" rx="2" fill="#a07840" opacity=".7"/>
+            <!-- ergonomic chair -->
+            <ellipse cx="160" cy="128" rx="28" ry="8" fill="#5c7a94" opacity=".5"/>
+            <rect x="148" y="110" width="24" height="18" rx="4" fill="#5c7a94" opacity=".6"/>
+            <rect x="153" y="100" width="14" height="12" rx="3" fill="#4a6a84" opacity=".65"/>
+            <!-- adjustable arm lamp -->
+            <rect x="82" y="85" width="3" height="22" rx="1" fill="#786c68"/>
+            <rect x="85" y="85" width="18" height="3" rx="1" fill="#786c68"/>
+            <ellipse cx="103" cy="85" rx="10" ry="5" fill="#fff0a0" opacity=".8"/>
+            <!-- accessibility symbol on wall -->
+            <circle cx="320" cy="40" r="16" fill="#dce8f0" stroke="#5c7a94" stroke-width="1.5" opacity=".7"/>
+            <text x="320" y="45" text-anchor="middle" font-size="16" fill="#5c7a94" opacity=".8">♿</text>
+            <!-- soft light strip on ceiling -->
+            <rect x="80" y="5" width="200" height="8" rx="4" fill="#fff8e0" opacity=".9"/>
+            <text x="180" y="152" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#5c7a94" font-style="italic">Library Accessible Study Rooms</text>
+          </svg>
+        </div>
+        <div class="space-body">
+          <div class="space-name">Library Accessible Study Rooms</div>
+          <p>Individual rooms designed for students with disabilities, featuring ergonomic chairs, height-adjustable desks, dual monitors, adjustable lighting, and assistive software.</p>
+          <div class="space-attrs">
+            <span class="space-attr">♿ Accessible</span>
+            <span class="space-attr">💡 Adjustable light</span>
+            <span class="space-attr">🤫 Quiet</span>
+          </div>
+          <div style="font-size:.75rem;color:var(--text-muted);margin-top:8px">Email <a href="mailto:wellnesslounge@uottawa.ca" style="color:var(--accent2)">wellnesslounge@uottawa.ca</a> to be granted booking access</div>
+        </div>
+      </div>
+
+      <div class="space-card" role="listitem">
+        <div class="space-img" role="img" aria-label="Hamelin–Simard Bridge — quiet natural light lounge seating connecting two halls">
+          <svg viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" aria-hidden="true">
+            <rect width="360" height="160" fill="#e8f0f8"/>
+            <!-- sky / view through windows -->
+            <rect x="0" y="0" width="360" height="160" fill="#eef4fb"/>
+            <!-- large panoramic window wall -->
+            <rect x="0" y="15" width="360" height="100" fill="#d8ecf8" opacity=".5"/>
+            <!-- window frames vertical -->
+            <rect x="60" y="15" width="4" height="100" fill="#c8d8e8" opacity=".7"/>
+            <rect x="130" y="15" width="4" height="100" fill="#c8d8e8" opacity=".7"/>
+            <rect x="200" y="15" width="4" height="100" fill="#c8d8e8" opacity=".7"/>
+            <rect x="270" y="15" width="4" height="100" fill="#c8d8e8" opacity=".7"/>
+            <rect x="340" y="15" width="4" height="100" fill="#c8d8e8" opacity=".7"/>
+            <!-- window frame horizontal -->
+            <rect x="0" y="15" width="360" height="4" fill="#c8d8e8" opacity=".8"/>
+            <rect x="0" y="115" width="360" height="4" fill="#c8d8e8" opacity=".8"/>
+            <!-- building silhouettes through glass -->
+            <rect x="20" y="40" width="30" height="75" fill="#b8ccd8" opacity=".3"/>
+            <rect x="80" y="55" width="40" height="60" fill="#b8ccd8" opacity=".25"/>
+            <rect x="150" y="35" width="50" height="80" fill="#b8ccd8" opacity=".2"/>
+            <rect x="230" y="50" width="35" height="65" fill="#b8ccd8" opacity=".25"/>
+            <rect x="295" y="45" width="45" height="70" fill="#b8ccd8" opacity=".2"/>
+            <!-- floor -->
+            <rect x="0" y="119" width="360" height="41" fill="#d4cfc8"/>
+            <!-- lounge seating -->
+            <!-- sofa 1 -->
+            <rect x="30" y="100" width="80" height="25" rx="5" fill="#c8b49a" opacity=".85"/>
+            <rect x="30" y="93" width="80" height="12" rx="4" fill="#b8a08a" opacity=".85"/>
+            <rect x="30" y="93" width="10" height="32" rx="4" fill="#b0987a" opacity=".85"/>
+            <rect x="100" y="93" width="10" height="32" rx="4" fill="#b0987a" opacity=".85"/>
+            <!-- small table -->
+            <rect x="125" y="108" width="40" height="6" rx="3" fill="#a07840" opacity=".7"/>
+            <rect x="141" y="114" width="8" height="11" rx="2" fill="#8a6a40" opacity=".6"/>
+            <!-- sofa 2 -->
+            <rect x="180" y="100" width="80" height="25" rx="5" fill="#dce8f0" opacity=".85"/>
+            <rect x="180" y="93" width="80" height="12" rx="4" fill="#c8d8e8" opacity=".85"/>
+            <rect x="180" y="93" width="10" height="32" rx="4" fill="#b8ccd8" opacity=".85"/>
+            <rect x="250" y="93" width="10" height="32" rx="4" fill="#b8ccd8" opacity=".85"/>
+            <!-- natural light beam -->
+            <polygon points="130,15 200,15 220,119 110,119" fill="#fff8d0" opacity=".12"/>
+            <text x="180" y="152" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#5c7a94" font-style="italic">Hamelin–Simard Bridge — 2nd Floor</text>
+          </svg>
+        </div>
+        <div class="space-body">
+          <div class="space-name">Hamelin–Simard Bridge (2nd floor)</div>
+          <p>A quiet, naturally lit space connecting Hamelin and Simard halls with lounge seating and views. Can get busy between classes.</p>
+          <div class="space-attrs">
+            <span class="space-attr">🤫 Quiet</span>
+            <span class="space-attr">☀️ Natural light</span>
+          </div>
+          <div style="font-size:.75rem;color:var(--text-muted);margin-top:8px">Access via Hamelin or Simard entrances — elevator or stairs to 2nd floor</div>
+        </div>
+      </div>
+
+      <div class="space-card" role="listitem">
+        <div class="space-img" role="img" aria-label="Desmarais Hall University of Ottawa — study pods and flexible quiet seating on 2nd and 3rd floors">
+          <svg viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" aria-hidden="true">
+            <rect width="360" height="160" fill="#f0ece4"/>
+            <rect x="0" y="128" width="360" height="32" fill="#ddd8d0"/>
+            <!-- interior space -->
+            <rect x="0" y="0" width="360" height="128" fill="#faf7f3"/>
+            <!-- glass curtain wall exterior view -->
+            <rect x="240" y="0" width="120" height="128" fill="#d8e8f4" opacity=".5"/>
+            <rect x="255" y="5" width="3" height="118" fill="#b8ccd8" opacity=".4"/>
+            <rect x="280" y="5" width="3" height="118" fill="#b8ccd8" opacity=".4"/>
+            <rect x="305" y="5" width="3" height="118" fill="#b8ccd8" opacity=".4"/>
+            <rect x="330" y="5" width="3" height="118" fill="#b8ccd8" opacity=".4"/>
+            <rect x="240" y="40" width="120" height="3" fill="#b8ccd8" opacity=".4"/>
+            <rect x="240" y="80" width="120" height="3" fill="#b8ccd8" opacity=".4"/>
+            <!-- study pod 1 -->
+            <rect x="20" y="75" width="60" height="50" rx="8" fill="#e8ddd0" opacity=".9" stroke="#c8b49a" stroke-width="1.5"/>
+            <rect x="30" y="82" width="40" height="25" rx="4" fill="#c8a96e" opacity=".6"/><!-- desk surface -->
+            <rect x="42" y="70" width="16" height="14" rx="2" fill="#5c7a94" opacity=".55"/><!-- laptop -->
+            <rect x="50" y="100" width="20" height="25" rx="3" fill="#a07840" opacity=".5"/><!-- chair -->
+            <!-- study pod 2 -->
+            <rect x="100" y="75" width="60" height="50" rx="8" fill="#e8ddd0" opacity=".9" stroke="#c8b49a" stroke-width="1.5"/>
+            <rect x="110" y="82" width="40" height="25" rx="4" fill="#c8a96e" opacity=".6"/>
+            <rect x="122" y="70" width="16" height="14" rx="2" fill="#9e2a2b" opacity=".4"/>
+            <rect x="130" y="100" width="20" height="25" rx="3" fill="#a07840" opacity=".5"/>
+            <!-- comfy chairs 3rd floor area -->
+            <rect x="175" y="90" width="45" height="35" rx="8" fill="#dce8f0" opacity=".85"/>
+            <rect x="175" y="82" width="45" height="12" rx="5" fill="#c8d8e8" opacity=".85"/>
+            <rect x="175" y="82" width="10" height="43" rx="4" fill="#b8ccd8"/>
+            <rect x="210" y="82" width="10" height="43" rx="4" fill="#b8ccd8"/>
+            <rect x="185" y="90" width="15" height="10" rx="3" fill="#9e2a2b" opacity=".2"/>
+            <!-- Starbucks cups on desk (fun detail) -->
+            <rect x="135" y="78" width="7" height="10" rx="2" fill="#00704a" opacity=".5"/>
+            <rect x="144" y="78" width="7" height="10" rx="2" fill="#00704a" opacity=".4"/>
+            <!-- corridor passersby silhouette -->
+            <ellipse cx="228" cy="75" rx="7" ry="7" fill="#786c68" opacity=".25"/>
+            <rect x="221" y="82" width="14" height="18" rx="4" fill="#786c68" opacity=".2"/>
+            <text x="180" y="152" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#786c68" font-style="italic">Desmarais Hall — 2nd &amp; 3rd Floors</text>
+          </svg>
+        </div>
+        <div class="space-body">
+          <div class="space-name">Desmarais Hall — 2nd and 3rd Floors</div>
+          <p>The 2nd floor has flexible quiet study areas; the 3rd floor has study pods and comfortable chairs. Open during regular building hours.</p>
+          <div class="space-attrs">
+            <span class="space-attr">🤫 Quiet</span>
+            <span class="space-attr">🔌 Power outlets</span>
+          </div>
+          <div style="font-size:.75rem;color:var(--text-muted);margin-top:8px">Open during regular building hours</div>
+        </div>
+      </div>
+
+      <div class="space-card" role="listitem">
+        <div class="space-img" role="img" aria-label="Academic Accommodations Service at 100 Marie-Curie, 4th Floor Room 408">
+          <svg viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" aria-hidden="true">
+            <rect width="360" height="160" fill="#f4eeea"/>
+            <rect x="0" y="128" width="360" height="32" fill="#e0d8d0"/>
+            <!-- office interior -->
+            <rect x="0" y="0" width="360" height="128" fill="#faf6f4"/>
+            <!-- reception desk -->
+            <rect x="100" y="80" width="160" height="48" rx="4" fill="#c8a96e" opacity=".8"/>
+            <rect x="100" y="72" width="160" height="12" rx="3" fill="#b89060" opacity=".85"/>
+            <!-- uOttawa garnet accent panel on front -->
+            <rect x="108" y="84" width="144" height="36" rx="3" fill="#9e2a2b" opacity=".15"/>
+            <!-- computer monitor on desk -->
+            <rect x="155" y="48" width="50" height="34" rx="3" fill="#2a3a5c" opacity=".75"/>
+            <rect x="158" y="51" width="44" height="28" rx="2" fill="#dce8f0" opacity=".7"/>
+            <rect x="177" y="82" width="10" height="6" rx="1" fill="#786c68" opacity=".5"/>
+            <!-- person behind desk -->
+            <ellipse cx="180" cy="68" rx="11" ry="11" fill="#c8a96e" opacity=".55"/>
+            <rect x="166" y="79" width="28" height="20" rx="5" fill="#5c7a94" opacity=".4"/>
+            <!-- chairs in waiting area -->
+            <rect x="20" y="90" width="38" height="30" rx="5" fill="#dce8f0" opacity=".8"/>
+            <rect x="20" y="83" width="38" height="11" rx="4" fill="#c8d8e8" opacity=".8"/>
+            <rect x="20" y="83" width="8" height="37" rx="3" fill="#b8ccd8" opacity=".8"/>
+            <rect x="50" y="83" width="8" height="37" rx="3" fill="#b8ccd8" opacity=".8"/>
+            <rect x="285" y="90" width="38" height="30" rx="5" fill="#f4dede" opacity=".8"/>
+            <rect x="285" y="83" width="38" height="11" rx="4" fill="#f0cece" opacity=".8"/>
+            <rect x="285" y="83" width="8" height="37" rx="3" fill="#e8b8b8" opacity=".8"/>
+            <rect x="315" y="83" width="8" height="37" rx="3" fill="#e8b8b8" opacity=".8"/>
+            <!-- sign on wall -->
+            <rect x="30" y="20" width="130" height="38" rx="4" fill="#9e2a2b" opacity=".12" stroke="#9e2a2b" stroke-width="1" opacity=".3"/>
+            <text x="95" y="36" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="700" fill="#9e2a2b" opacity=".7">ACADEMIC</text>
+            <text x="95" y="47" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="700" fill="#9e2a2b" opacity=".7">ACCOMMODATIONS</text>
+            <!-- accessibility icon -->
+            <circle cx="320" cy="35" r="18" fill="#dce8f0" opacity=".7"/>
+            <text x="320" y="41" text-anchor="middle" font-size="18" fill="#5c7a94" opacity=".8">♿</text>
+            <text x="180" y="152" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#9e2a2b" font-style="italic">Academic Accommodations Service — 100 Marie-Curie</text>
+          </svg>
+        </div>
+        <div class="space-body">
+          <div class="space-name">Academic Accommodations Service</div>
+          <p>Located at 100 Marie-Curie, 4th Floor, Room 408. Helps students set up accommodation plans, access the Exam Centre, and use the Ventus student portal.</p>
+          <div class="space-attrs">
+            <span class="space-attr">🤝 Student support</span>
+            <span class="space-attr">♿ Accessible</span>
+          </div>
+          <div style="font-size:.75rem;color:var(--text-muted);margin-top:8px">613-562-5777 · <a href="mailto:accessibility@uottawa.ca" style="color:var(--accent2)">accessibility@uottawa.ca</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider" aria-hidden="true"></div>
+
+<!-- ═══════════════════════════════════════
+     5. FLEXIBLE PLANNER
+════════════════════════════════════════ -->
+<section id="planner" aria-labelledby="planner-heading">
+  <div class="max-w">
+    <div class="section-label" aria-hidden="true" data-en="Feature 05" data-fr="Fonctionnalité 05">Feature 05</div>
+    <h2 id="planner-heading" data-en="Flexible <em>Planner</em>" data-fr="Planificateur <em>flexible</em>">Flexible <em>Planner</em></h2>
+    <p class="section-intro" data-en="Plan for the day you're actually having." data-fr="Planifiez en fonction de la journée que vous vivez réellement.">Plan for the day you're actually having.</p>
+
+    <!-- Day check-in -->
+    <div role="group" aria-label="Daily check-in: How are you feeling today?">
+      <p style="font-size:.85rem;font-weight:600;margin-bottom:14px;color:var(--text-muted)" data-en="How are you feeling today?" data-fr="Comment vous sentez-vous aujourd'hui ?">How are you feeling today?</p>
+      <div class="day-toggle">
+        <button class="day-btn selected-good" id="btn-good" aria-pressed="true" aria-label="Good day — feeling capable, energetic, and focused">
+          <div class="day-btn-emoji" aria-hidden="true">🌤️</div>
+          <div class="day-btn-label" data-en="Good day" data-fr="Bonne journée">Good day</div>
+          <div class="day-btn-desc" data-en="Feeling capable and energetic" data-fr="Je me sens capable et énergique">Feeling capable and energetic</div>
+        </button>
+        <button class="day-btn" id="btn-ok" aria-pressed="false" aria-label="Okay day — manageable, taking it slow">
+          <div class="day-btn-emoji" aria-hidden="true">🌥️</div>
+          <div class="day-btn-label" data-en="Okay day" data-fr="Journée correcte">Okay day</div>
+          <div class="day-btn-desc" data-en="Manageable — taking it slow" data-fr="Gérable — je prends les choses doucement">Manageable — taking it slow</div>
+        </button>
+        <button class="day-btn" id="btn-hard" aria-pressed="false" aria-label="Hard day — symptoms are active, be gentle with yourself">
+          <div class="day-btn-emoji" aria-hidden="true">🌧️</div>
+          <div class="day-btn-label" data-en="Hard day" data-fr="Journée difficile">Hard day</div>
+          <div class="day-btn-desc" data-en="Symptoms active — be gentle" data-fr="Symptômes actifs — soyez indulgent·e">Symptoms active — be gentle</div>
+        </button>
+        <button class="day-btn" id="btn-rest" aria-pressed="false" aria-label="Rest day — prioritizing recovery">
+          <div class="day-btn-emoji" aria-hidden="true">🌑</div>
+          <div class="day-btn-label" data-en="Rest day" data-fr="Journée de repos">Rest day</div>
+          <div class="day-btn-desc" data-en="Prioritizing recovery today" data-fr="Je priorise ma récupération aujourd'hui">Prioritizing recovery today</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Task board -->
+    <div class="planner-board" role="region" aria-label="Flexible task board">
+      <div class="task-column">
+        <div class="task-col-header">
+          <span>Today · Must do</span>
+          <span class="badge badge-red" aria-label="2 tasks">2</span>
+        </div>
+        <div class="task-items">
+          <div class="task-item" draggable="true" role="article" aria-label="Task: Submit accommodation renewal form. Medium energy required.">
+            <div class="task-label">Submit accommodation renewal</div>
+            <div class="task-attrs">
+              <span class="badge badge-red">Deadline today</span>
+            </div>
+            <div class="energy-bar" aria-label="Energy required: medium (2 out of 3)">
+              <div class="energy-dots" aria-hidden="true">
+                <div class="edot filled"></div><div class="edot filled"></div><div class="edot"></div>
+              </div>
+              <div class="energy-label">Medium energy</div>
+            </div>
+          </div>
+          <div class="task-item" draggable="true" role="article" aria-label="Task: Email professor about lecture recording. Low energy required.">
+            <div class="task-label">Email professor re: lecture recording</div>
+            <div class="task-attrs">
+              <span class="badge badge-muted">Use template</span>
+            </div>
+            <div class="energy-bar" aria-label="Energy required: low (1 out of 3)">
+              <div class="energy-dots" aria-hidden="true">
+                <div class="edot filled"></div><div class="edot"></div><div class="edot"></div>
+              </div>
+              <div class="energy-label">Low energy</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-column">
+        <div class="task-col-header">
+          <span>This week · Flexible</span>
+          <span class="badge badge-gold" aria-label="3 tasks">3</span>
+        </div>
+        <div class="task-items">
+          <div class="task-item" draggable="true" role="article" aria-label="Task: HSS 3103 reading. High energy required.">
+            <div class="task-label">HSS 3103 reading</div>
+            <div class="task-attrs">
+              <span class="badge badge-gold">Due Friday</span>
+            </div>
+            <div class="energy-bar" aria-label="Energy required: high (3 out of 3)">
+              <div class="energy-dots" aria-hidden="true">
+                <div class="edot filled"></div><div class="edot filled"></div><div class="edot filled"></div>
+              </div>
+              <div class="energy-label">High energy</div>
+            </div>
+          </div>
+          <div class="task-item" draggable="true" role="article" aria-label="Task: Review lecture notes. Low energy required.">
+            <div class="task-label">Review lecture notes</div>
+            <div class="task-attrs">
+              <span class="badge badge-muted">Anytime</span>
+            </div>
+            <div class="energy-bar" aria-label="Energy required: low (1 out of 3)">
+              <div class="energy-dots" aria-hidden="true">
+                <div class="edot filled"></div><div class="edot"></div><div class="edot"></div>
+              </div>
+              <div class="energy-label">Low energy</div>
+            </div>
+          </div>
+          <div class="task-item" draggable="true" role="article" aria-label="Task: Review accommodation renewal checklist. Medium energy required.">
+            <div class="task-label">Review accommodation renewal checklist</div>
+            <div class="energy-bar" aria-label="Energy required: medium (2 out of 3)">
+              <div class="energy-dots" aria-hidden="true">
+                <div class="edot filled"></div><div class="edot filled"></div><div class="edot"></div>
+              </div>
+              <div class="energy-label">Medium energy</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-column">
+        <div class="task-col-header">
+          <span>When I can · Backlog</span>
+          <span class="badge badge-blue" aria-label="2 tasks">2</span>
+        </div>
+        <div class="task-items">
+          <div class="task-item" draggable="true" role="article" aria-label="Task: Explore calm spaces map. Low energy required.">
+            <div class="task-label">Explore calm spaces map</div>
+            <div class="task-attrs">
+              <span class="badge badge-blue">Self-care</span>
+            </div>
+            <div class="energy-bar" aria-label="Energy required: low (1 out of 3)">
+              <div class="energy-dots" aria-hidden="true">
+                <div class="edot filled"></div><div class="edot"></div><div class="edot"></div>
+              </div>
+              <div class="energy-label">Low energy</div>
+            </div>
+          </div>
+          <div class="task-item" draggable="true" role="article" aria-label="Task: Check Wellness Lounge study room availability.">
+            <div class="task-label">Check Wellness Lounge study room availability</div>
+            <div class="energy-bar" aria-label="Energy required: low (1 out of 3)">
+              <div class="energy-dots" aria-hidden="true">
+                <div class="edot filled"></div><div class="edot"></div><div class="edot"></div>
+              </div>
+              <div class="energy-label">Low energy</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-column">
+        <div class="task-col-header" style="background:var(--accent-soft)">
+          <span style="color:var(--accent)">✓ Done</span>
+          <span class="badge badge-green" aria-label="1 task completed">1</span>
+        </div>
+        <div class="task-items">
+          <div class="task-item" style="opacity:.6" role="article" aria-label="Completed task: Submitted HSS 3103 reflection.">
+            <div class="task-label" style="text-decoration:line-through">Submitted HSS 3103 reflection</div>
+            <div class="task-attrs"><span class="badge badge-green">Done ✓</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="mt-lg" style="font-size:.88rem;color:var(--text-muted);font-style:italic;border-left:3px solid var(--border);padding-left:14px;">A planner that acknowledges fluctuating capacity is itself a form of accessibility.</p>
+  </div>
+</section>
+
+<div class="section-divider" aria-hidden="true"></div>
+
+<!-- ═══════════════════════════════════════
+     6. EDUCATION / AWARENESS
+════════════════════════════════════════ -->
+<section id="education" aria-labelledby="edu-heading">
+  <div class="max-w">
+    <div class="section-label" aria-hidden="true" data-en="Feature 06" data-fr="Fonctionnalité 06">Feature 06</div>
+    <h2 id="edu-heading" data-en="Education &amp; <em>Awareness</em>" data-fr="Éducation et <em>sensibilisation</em>">Education &amp; <em>Awareness</em></h2>
+    <p class="section-intro" data-en="Understanding is the first step to inclusion." data-fr="Comprendre est le premier pas vers l'inclusion.">Understanding is the first step to inclusion.</p>
+
+    <!-- Education awareness image -->
+    <div class="section-img-wrap" role="img" aria-label="Diverse group of students seated around a shared table in a collaborative learning environment" data-alt-en="Diverse group of students seated around a shared table in a collaborative learning environment" data-alt-fr="Groupe diversifié d'étudiant·es assis·es autour d'une table commune dans un environnement d'apprentissage collaboratif">
+      <svg viewBox="0 0 1200 220" xmlns="http://www.w3.org/2000/svg" width="1200" height="220" style="width:100%;height:220px;display:block" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="ebg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#dce8f0"/>
+            <stop offset="100%" stop-color="#f0e4cc"/>
+          </linearGradient>
+        </defs>
+        <rect width="1200" height="220" fill="url(#ebg)"/>
+        <ellipse cx="600" cy="40" rx="350" ry="120" fill="rgba(255,240,200,0.18)"/>
+        <rect x="0" y="185" width="1200" height="35" fill="#d4c5b5" opacity=".4"/>
+        <rect x="250" y="155" width="700" height="14" rx="4" fill="#b8966a" opacity=".75"/>
+        <rect x="280" y="169" width="10" height="20" rx="3" fill="#a07840" opacity=".7"/>
+        <rect x="910" y="169" width="10" height="20" rx="3" fill="#a07840" opacity=".7"/>
+        <ellipse cx="310" cy="128" rx="22" ry="24" fill="#c8b49a" opacity=".7"/>
+        <rect x="288" y="148" width="44" height="30" rx="8" fill="#9e6b4a" opacity=".55"/>
+        <ellipse cx="420" cy="122" rx="22" ry="24" fill="#a07840" opacity=".65"/>
+        <rect x="398" y="142" width="44" height="30" rx="8" fill="#786c68" opacity=".5"/>
+        <ellipse cx="560" cy="118" rx="24" ry="26" fill="#5c7a94" opacity=".6"/>
+        <rect x="536" y="140" width="48" height="32" rx="8" fill="#5c7a94" opacity=".45"/>
+        <ellipse cx="700" cy="122" rx="22" ry="24" fill="#6b8f71" opacity=".65"/>
+        <rect x="678" y="142" width="44" height="30" rx="8" fill="#6b8f71" opacity=".5"/>
+        <ellipse cx="840" cy="128" rx="22" ry="24" fill="#9e2a2b" opacity=".5"/>
+        <rect x="818" y="148" width="44" height="30" rx="8" fill="#9e2a2b" opacity=".4"/>
+        <text x="600" y="212" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="rgba(120,108,104,0.5)" font-style="italic">University of Ottawa — illustrative peer education environment</text>
+      </svg>
+      <div class="img-caption" data-en="Illustration of a diverse group of students engaged in collaborative learning — representing peer education and shared awareness about invisible disabilities." data-fr="Illustration d'un groupe diversifié d'étudiant·es engagé·es dans un apprentissage collaboratif — représentant la sensibilisation entre pairs aux handicaps invisibles.">
+        Illustration of a diverse group of students engaged in collaborative learning — representing peer education and shared awareness about invisible disabilities.
+      </div>
+    </div>
+
+    <!-- Audio bar -->
+    <div class="audio-bar" style="margin-top:16px;margin-bottom:28px" role="region" aria-label="Audio accessibility for Education and Awareness section">
+      <span class="audio-bar-icon" aria-hidden="true">🔊</span>
+      <span class="audio-bar-label">Listen to this section</span>
+      <button class="btn-audio" aria-label="Play audio summary of Education and Awareness section (prototype feature)" onclick="alert('Audio accessibility feature — prototype demo.\n\nIn the full app, this would read aloud a summary of the Education and Awareness section, including myth vs. fact cards, supportive practices, and how to submit an anonymous lived experience.')">▶ Play audio</button>
+      <span class="audio-bar-note">Prototype demo — audio feature</span>
+    </div>
+
+    <!-- Myth vs Fact cards -->
+    <div class="grid-3" style="margin-bottom:32px" role="list" aria-label="Common myths and facts about invisible disabilities">
+      <div class="myth-card" role="listitem">
+        <div class="myth-top">
+          <div class="label" aria-label="Myth" data-en="Myth" data-fr="Mythe">Myth</div>
+          <p data-en="&quot;If you can't see it, it's not a real disability.&quot;" data-fr="&quot;Si on ne le voit pas, ce n'est pas un vrai handicap.&quot;">"If you can't see it, it's not a real disability."</p>
+        </div>
+        <div class="fact-bottom">
+          <div class="label" aria-label="Fact" data-en="Fact" data-fr="Réalité">Fact</div>
+          <p data-en="Approximately half a million Canadians live with a non-visible disability. Negative attitudes that minimize disability-related needs are recognized as forms of discrimination.<sup class='cite'>[1],[5]</sup>" data-fr="Environ un demi-million de Canadien·nes vivent avec un handicap non visible. Les attitudes négatives qui minimisent les besoins liés au handicap sont reconnues comme des formes de discrimination.<sup class='cite'>[1],[5]</sup>">Approximately half a million Canadians live with a non-visible disability. Negative attitudes that minimize disability-related needs are recognized as forms of discrimination.<sup class="cite">[1],[5]</sup></p>
+        </div>
+      </div>
+      <div class="myth-card" role="listitem">
+        <div class="myth-top">
+          <div class="label" aria-label="Myth" data-en="Myth" data-fr="Mythe">Myth</div>
+          <p data-en="&quot;Accommodations give students an unfair advantage.&quot;" data-fr="&quot;Les mesures d'adaptation donnent aux étudiant·es un avantage injuste.&quot;">"Accommodations give students an unfair advantage."</p>
+        </div>
+        <div class="fact-bottom">
+          <div class="label" aria-label="Fact" data-en="Fact" data-fr="Réalité">Fact</div>
+          <p data-en="Research shows some professors misinterpret accommodations as an unfair advantage rather than a support for equity. Accommodations are designed to level the playing field, not tip it.<sup class='cite'>[1]</sup>" data-fr="Des recherches montrent que certains professeur·es interprètent à tort les mesures d'adaptation comme un avantage injuste plutôt que comme un soutien à l'équité. Ces mesures visent à égaliser les conditions, non à les déséquilibrer.<sup class='cite'>[1]</sup>">Research shows some professors misinterpret accommodations as an unfair advantage rather than a support for equity. Accommodations are designed to level the playing field, not tip it.<sup class="cite">[1]</sup></p>
+        </div>
+      </div>
+      <div class="myth-card" role="listitem">
+        <div class="myth-top">
+          <div class="label" aria-label="Myth" data-en="Myth" data-fr="Mythe">Myth</div>
+          <p data-en="&quot;Students with OCD are just perfectionists or disciplined.&quot;" data-fr="&quot;Les étudiant·es atteint·es de TOC sont simplement perfectionnistes ou discipliné·es.&quot;">"Students with OCD are just perfectionists or disciplined."</p>
+        </div>
+        <div class="fact-bottom">
+          <div class="label" aria-label="Fact" data-en="Fact" data-fr="Réalité">Fact</div>
+          <p data-en="OCD behaviours may make students appear disciplined but are actually driven by anxiety or compulsion. This behaviour is often rewarded rather than recognized as a sign that the person may need support.<sup class='cite'>[4]</sup>" data-fr="Les comportements liés au TOC peuvent donner l'impression d'être discipliné·e, mais sont en réalité motivés par l'anxiété ou la compulsion. Ce comportement est souvent récompensé plutôt que reconnu comme un signe que la personne a besoin d'aide.<sup class='cite'>[4]</sup>">OCD behaviours may make students appear disciplined but are actually driven by anxiety or compulsion. This behaviour is often rewarded rather than recognized as a sign that the person may need support.<sup class="cite">[4]</sup></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Awareness quote strip -->
+    <div class="awareness-strip" role="region" aria-label="Student lived experience quote">
+      <blockquote data-en="&quot;If you're having a few good days you get lots of work done; if you're having a few bad days you don't get any work done — and you hope the bad days don't all clump together at important points.&quot;" data-fr="« Si vous avez quelques bonnes journées, vous accomplissez beaucoup de travail ; si vous avez quelques mauvaises journées, vous n'accomplissez rien — et vous espérez que les mauvaises journées ne se regroupent pas toutes aux moments importants. »">
+        "If you're having a few good days you get lots of work done; if you're having a few bad days you don't get any work done — and you hope the bad days don't all clump together at important points."
+      </blockquote>
+      <cite data-en="— Study participant, Mullins &amp; Preyde (2013). <em>The lived experience of students with an invisible disability at a Canadian university.</em>" data-fr="— Participant·e à l'étude, Mullins &amp; Preyde (2013). <em>L'expérience vécue des étudiant·es vivant avec un handicap invisible dans une université canadienne.</em>">— Study participant, Mullins &amp; Preyde (2013). <em>The lived experience of students with an invisible disability at a Canadian university.</em></cite>
+    </div>
+
+    <!-- Supportive practices -->
+    <div style="margin-top:40px">
+      <h3 style="margin-bottom:20px" data-en="Supportive practices for the campus community" data-fr="Pratiques de soutien pour la communauté du campus">Supportive practices for the campus community</h3>
+      <div class="grid-3">
+        <div class="practice-card">
+          <div class="audience-pill" data-en="For students" data-fr="Pour les étudiant·es">For students</div>
+          <h4 data-en="Know your rights and ask for support" data-fr="Connaissez vos droits et demandez du soutien">Know your rights and ask for support</h4>
+          <p data-en="Requesting accommodations is not a sign of weakness — it is a right. Research shows many students avoid accommodations due to fear of judgment and a desire to appear &quot;normal.&quot;<sup class='cite'>[1]</sup>" data-fr="Demander des mesures d'adaptation n'est pas un signe de faiblesse — c'est un droit. Des recherches montrent que de nombreux·ses étudiant·es évitent les mesures d'adaptation par peur d'être jugé·es et par désir de paraître « normal·e ».<sup class='cite'>[1]</sup>">Requesting accommodations is not a sign of weakness — it is a right. Research shows many students avoid accommodations due to fear of judgment and a desire to appear "normal."<sup class="cite">[1]</sup></p>
+        </div>
+        <div class="practice-card">
+          <div class="audience-pill" data-en="For professors" data-fr="Pour les professeur·es">For professors</div>
+          <h4 data-en="Honour accommodations without resistance" data-fr="Respecter les mesures d'adaptation sans résistance">Honour accommodations without resistance</h4>
+          <p data-en="Research documents that some students feel the act of asking a professor for accommodation is &quot;a bit degrading… because it should be your right.&quot;<sup class='cite'>[1]</sup> Timely, respectful implementation is a legal and ethical obligation under the Ontario Human Rights Code." data-fr="Des recherches documentent que certains·es étudiant·es ressentent que demander une mesure d'adaptation à un·e professeur·e est « un peu dégradant… parce que ce devrait être votre droit ».<sup class='cite'>[1]</sup> Une mise en œuvre rapide et respectueuse est une obligation légale et éthique en vertu du Code des droits de la personne de l'Ontario.">Research documents that some students feel the act of asking a professor for accommodation is "a bit degrading… because it should be your right."<sup class="cite">[1]</sup> Timely, respectful implementation is a legal and ethical obligation under the Ontario Human Rights Code.</p>
+        </div>
+        <div class="practice-card">
+          <div class="audience-pill" data-en="For administration" data-fr="Pour l'administration">For administration</div>
+          <h4 data-en="Streamline accommodation renewal processes" data-fr="Simplifier les processus de renouvellement des mesures d'adaptation">Streamline accommodation renewal processes</h4>
+          <p data-en="Requiring separate requests for each course and each test adds unnecessary burden. Centralizing and simplifying this process reduces inequity.<sup class='cite'>[1]</sup>" data-fr="Exiger des demandes distinctes pour chaque cours et chaque examen ajoute un fardeau inutile. Centraliser et simplifier ce processus réduit les inégalités.<sup class='cite'>[1]</sup>">Requiring separate requests for each course and each test adds unnecessary burden. Centralizing and simplifying this process reduces inequity.<sup class="cite">[1]</sup></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Anonymous Feedback / Lived Experience Submission -->
+    <div class="anon-box" role="region" aria-labelledby="anon-heading">
+      <div class="anon-header">
+        <div class="anon-icon" aria-hidden="true">✉️</div>
+        <div class="anon-header-text">
+          <h3 id="anon-heading" data-en="Share your experience — anonymously" data-fr="Partagez votre expérience — anonymement">Share your experience — anonymously</h3>
+          <p data-en="Share your experience anonymously to help educate faculty, inform policy, and remind other students they're not alone. This feature empowers students to raise awareness and educate others about invisible disabilities, what challenges they pose, what barriers exist, and what supports the university provides.<sup class='cite'>[1]</sup>" data-fr="Partagez votre expérience anonymement pour aider à sensibiliser le corps enseignant, informer les politiques et rappeler aux autres étudiant·es qu'ils·elles ne sont pas seul·es. Cette fonctionnalité permet aux étudiant·es de sensibiliser sur les handicaps invisibles, les défis qu'ils posent, les obstacles existants et les soutiens offerts par l'université.<sup class='cite'>[1]</sup>">Share your experience anonymously to help educate faculty, inform policy, and remind other students they're not alone. This feature empowers students to raise awareness and educate others about invisible disabilities, what challenges they pose, what barriers exist, and what supports the university provides.<sup class="cite">[1]</sup></p>
+        </div>
+      </div>
+
+      <div class="anon-category">
+        <label for="anon-category-select">What would you like to share about?</label>
+        <select class="form-field" id="anon-category-select" aria-label="Select a feedback category">
+          <option value="">Select a category…</option>
+          <option>Accommodation not honoured by instructor</option>
+          <option>Stigma or misunderstanding from classmates</option>
+          <option>Difficulty navigating the accommodation request process</option>
+          <option>Inaccessible campus spaces or sensory environments</option>
+          <option>General lived experience with invisible disability at university</option>
+        </select>
+      </div>
+
+      <div class="anon-category">
+        <label for="anon-text">Your experience</label>
+        <textarea class="form-field" id="anon-text" rows="5"
+          placeholder="Share your experience here — write as much or as little as you'd like. No identifying information is required."
+          aria-describedby="anon-char-hint"></textarea>
+        <div id="anon-char-hint" style="font-size:.72rem;color:var(--text-light);margin-top:4px">Please do not include names or identifying details about yourself or others.</div>
+      </div>
+
+      <p style="font-size:.82rem;font-weight:600;color:var(--text-muted);margin-bottom:10px">Who should receive this submission?</p>
+      <div class="anon-share-options" role="group" aria-label="Choose who can receive your submission">
+        <label class="anon-option">
+          <input type="checkbox" name="share" value="faculty" aria-describedby="share-faculty-desc" />
+          <div>
+            <div class="anon-option-label">🏫 Faculty &amp; Instructors</div>
+            <div class="anon-option-desc" id="share-faculty-desc">Sent anonymously to the relevant department or instructor.</div>
+          </div>
+        </label>
+        <label class="anon-option">
+          <input type="checkbox" name="share" value="admin" aria-describedby="share-admin-desc" />
+          <div>
+            <div class="anon-option-label">🏛️ Administration</div>
+            <div class="anon-option-desc" id="share-admin-desc">Shared with Accessibility Services to inform policy improvements.</div>
+          </div>
+        </label>
+        <label class="anon-option">
+          <input type="checkbox" name="share" value="community" aria-describedby="share-community-desc" />
+          <div>
+            <div class="anon-option-label">🌿 Campus Community</div>
+            <div class="anon-option-desc" id="share-community-desc">May be shared anonymously on the UAccommodation awareness board to support peers.</div>
+          </div>
+        </label>
+      </div>
+
+      <div class="anon-privacy-note" role="note">
+        <span aria-hidden="true">🔒</span>
+        <span>All submissions are fully anonymous. No account information or identifying details are collected or stored.</span>
+      </div>
+
+      <div class="anon-submit-row">
+        <button class="btn-primary" id="anonSubmitBtn" aria-label="Submit anonymous feedback">Submit anonymously</button>
+        <button class="btn-secondary" id="anonClearBtn" aria-label="Clear form">Clear</button>
+      </div>
+      <div class="anon-confirmation" id="anonConfirmation" role="alert" aria-live="polite">
+        <span aria-hidden="true">✓</span>
+        <span>Thank you — your submission has been recorded anonymously and shared with the audiences you selected.</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider" aria-hidden="true"></div>
+
+<!-- ═══════════════════════════════════════
+     SECONDARY: FACULTY VIEW
+════════════════════════════════════════ -->
+<section id="faculty" aria-labelledby="faculty-heading">
+  <div class="max-w">
+    <div class="section-label" aria-hidden="true" data-en="Secondary View" data-fr="Vue secondaire">Secondary View</div>
+    <h2 id="faculty-heading" data-en="Faculty <em>Dashboard</em>" data-fr="Tableau de bord <em>professorat</em>">Faculty <em>Dashboard</em></h2>
+
+    <div class="faculty-note" role="note">
+      <span aria-hidden="true">⚠️</span>
+      <span>This is a secondary view. Faculty see only accommodation notifications and recommended actions — no diagnosis or medical information is shared.</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Accommodation notifications</h3>
+        <p class="mb-md">When a student confirms their accommodations through Ventus, faculty receive an automatic notification — no medical information or diagnosis is ever shared.</p>
+        <ul class="acc-list" role="list">
+          <li class="acc-item">
+            <div class="acc-icon" style="background:var(--accent-soft)" aria-hidden="true">👤</div>
+            <div class="acc-info">
+              <div class="acc-title">Student A — Extended Exam Time</div>
+              <div class="acc-meta">HSS 3103 · Verified by Accessibility Services</div>
+            </div>
+            <span class="badge badge-green">Confirmed</span>
+          </li>
+          <li class="acc-item">
+            <div class="acc-icon" style="background:var(--accent2-soft)" aria-hidden="true">👤</div>
+            <div class="acc-info">
+              <div class="acc-title">Student B — Deadline Flexibility</div>
+              <div class="acc-meta">HSS 3103 · Up to 72 hrs advance notice required</div>
+            </div>
+            <span class="badge badge-gold">Action needed</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Recommended actions</h3>
+        <p class="mb-md">See all confirmed accommodations and respond to students in one place — no scattered email inbox needed.</p>
+        <div class="template-grid">
+          <div class="template-item" tabindex="0" role="button" aria-label="Confirm accommodation receipt">
+            <div class="icon" aria-hidden="true">✉️</div>
+            <div>
+              <div class="template-name">Confirm accommodation receipt</div>
+              <div class="template-desc">Acknowledge to student and Accessibility Services</div>
+            </div>
+          </div>
+          <div class="template-item" tabindex="0" role="button" aria-label="Update exam logistics">
+            <div class="icon" aria-hidden="true">📋</div>
+            <div>
+              <div class="template-name">Update exam logistics</div>
+              <div class="template-desc">Flag for exam centre coordination</div>
+            </div>
+          </div>
+          <div class="template-item" tabindex="0" role="button" aria-label="Respond to student message">
+            <div class="icon" aria-hidden="true">💬</div>
+            <div>
+              <div class="template-name">Respond to student message</div>
+              <div class="template-desc">Use template or write a response</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider" aria-hidden="true"></div>
+
+<!-- ═══════════════════════════════════════
+     REFERENCES
+════════════════════════════════════════ -->
+<section id="references" aria-labelledby="ref-heading">
+  <div class="max-w">
+    <div class="section-label" aria-hidden="true" data-en="Sources" data-fr="Sources">Sources</div>
+    <h2 id="ref-heading" data-en="<em>References</em>" data-fr="<em>Références</em>"><em>References</em></h2>
+    <p class="section-intro" style="margin-bottom:0" data-en="Sources used in this prototype. All report-based claims and official policy information are cited below." data-fr="Sources utilisées dans ce prototype. Toutes les affirmations issues du rapport et les informations de politique officielle sont citées ci-dessous.">Sources used in this prototype. All report-based claims and official policy information are cited below.</p>
+
+    <div class="ref-list" role="list">
+      <div class="ref-item" role="listitem">
+        Axiotidou, M., Proios, H., Karapanayiotides, T., &amp; Papakonstantinou, D. (2025). Migraine among university students: Prevalence, characteristics, and sociodemographic influences. <em>Healthcare, 13</em>(14), 1746. <a href="https://doi.org/10.3390/healthcare13141746" target="_blank" rel="noopener">https://doi.org/10.3390/healthcare13141746</a>
+      </div>
+      <div class="ref-item" role="listitem">
+        Mullins, L., &amp; Preyde, M. (2013). The lived experience of students with an invisible disability at a Canadian university. <em>Disability &amp; Society, 28</em>(2), 147–160. <a href="https://doi.org/10.1080/09687599.2012.752127" target="_blank" rel="noopener">https://doi.org/10.1080/09687599.2012.752127</a>
+      </div>
+      <div class="ref-item" role="listitem">
+        National Headache Foundation. (2024, October). Surviving school while living with chronic migraine. <em>National Headache Foundation.</em> <a href="https://headaches.org/resources/surviving-school-while-living-with-chronic-migraine/" target="_blank" rel="noopener">https://headaches.org/resources/surviving-school-while-living-with-chronic-migraine/</a>
+      </div>
+      <div class="ref-item" role="listitem">
+        National Institute of Neurological Disorders and Stroke. (2026, March 13). Migraine. <em>Www.ninds.nih.gov.</em> <a href="https://www.ninds.nih.gov/health-information/disorders/migraine" target="_blank" rel="noopener">https://www.ninds.nih.gov/health-information/disorders/migraine</a>
+      </div>
+      <div class="ref-item" role="listitem">
+        Ontario Human Rights Commission. (2018, March). <em>Policy on accessible education for students with disabilities.</em> Ontario Human Rights Commission. <a href="https://www3.ohrc.on.ca/en/policy-accessible-education-students-disabilities" target="_blank" rel="noopener">https://www3.ohrc.on.ca/en/policy-accessible-education-students-disabilities</a>
+      </div>
+      <div class="ref-item" role="listitem">
+        Sulkowski, M. L., Mariaskin, A., &amp; Storch, E. A. (2011). Obsessive-compulsive spectrum disorder symptoms in college students. <em>Journal of American College Health, 59</em>(5), 342–348. <a href="https://doi.org/10.1080/07448481.2010.511365" target="_blank" rel="noopener">https://doi.org/10.1080/07448481.2010.511365</a>
+      </div>
+    </div>
+
+    <p style="font-size:.78rem;color:var(--text-light);margin-top:24px;font-style:italic;">
+      Note: This is a course prototype artifact created for educational purposes only. It does not represent an official University of Ottawa product or service. uOttawa spaces and policy information are cited from official university sources only.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+<footer role="contentinfo">
+  <div class="footer-inner max-w">
+    <div class="footer-left">
+      <div class="footer-logo">UAccommodation</div>
+      <div class="footer-tagline" data-en="A university support concept for students with invisible disabilities" data-fr="Un concept de soutien universitaire pour les étudiant·es vivant avec un handicap invisible">A university support concept for students with invisible disabilities</div>
+      <div class="a11y-note mt-md">
+        <span aria-hidden="true">♿</span>
+        <span data-en="Designed with accessibility as a core principle" data-fr="Conçu avec l'accessibilité comme principe fondamental">Designed with accessibility as a core principle</span>
+      </div>
+    </div>
+    <div class="footer-right">
+      <div class="footer-info">
+        <strong style="color:rgba(255,255,255,.7)">App prototype — course artifact only</strong><br>
+        Group 15<br>
+        Tahani Hamid<br>
+        Aliya Sattar<br>
+        Ahmad Saeed<br>
+        HSS 3103: Experience of Illness, Impairment and Disability<br>
+        University of Ottawa
+      </div>
+    </div>
+  </div>
+  <hr class="footer-divider" aria-hidden="true" />
+  <div class="footer-bottom max-w">
+    <div data-en="HSS 3103 · University of Ottawa · Winter 2026" data-fr="HSS 3103 · Université d'Ottawa · Hiver 2026">HSS 3103 · University of Ottawa · Winter 2026</div>
+    <div data-en="This is a course prototype artifact created for educational purposes only. It does not represent an official University of Ottawa product or service." data-fr="Il s'agit d'un artefact prototype de cours créé à des fins éducatives uniquement. Il ne représente pas un produit ou service officiel de l'Université d'Ottawa.">This is a course prototype artifact created for educational purposes only. It does not represent an official University of Ottawa product or service.</div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════ -->
+<script>
+  'use strict';
+
+  /* ─── Theme Switcher ─── */
+  const themeButtons = {
+    light: document.getElementById('themeLight'),
+    dark:  document.getElementById('themeDark'),
+    night: document.getElementById('themeNight'),
+  };
+
+  function setTheme(theme) {
+    if (theme === 'light') {
+      document.documentElement.removeAttribute('data-theme');
+    } else {
+      document.documentElement.setAttribute('data-theme', theme);
+    }
+    Object.entries(themeButtons).forEach(([key, btn]) => {
+      if (btn) {
+        btn.classList.toggle('active', key === theme);
+        btn.setAttribute('aria-pressed', key === theme ? 'true' : 'false');
+      }
+    });
+    localStorage.setItem('uacc-theme', theme);
+  }
+
+  if (themeButtons.light) themeButtons.light.addEventListener('click', () => setTheme('light'));
+  if (themeButtons.dark)  themeButtons.dark.addEventListener('click',  () => setTheme('dark'));
+  if (themeButtons.night) themeButtons.night.addEventListener('click', () => setTheme('night'));
+
+  // Restore saved theme
+  const savedTheme = localStorage.getItem('uacc-theme');
+  if (savedTheme) setTheme(savedTheme);
+  else setTheme('light');
+
+  /* ─── Language Toggle (EN / FR) ─── */
+  const langEN = document.getElementById('langEN');
+  const langFR = document.getElementById('langFR');
+  let currentLang = 'en';
+
+  function setLang(lang) {
+    currentLang = lang;
+    langEN.classList.toggle('active', lang === 'en');
+    langFR.classList.toggle('active', lang === 'fr');
+    langEN.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
+    langFR.setAttribute('aria-pressed', lang === 'fr' ? 'true' : 'false');
+
+    // Swap all [data-en][data-fr] elements
+    document.querySelectorAll('[data-en][data-fr]').forEach(el => {
+      const val = el.getAttribute(lang === 'fr' ? 'data-fr' : 'data-en');
+      if (val !== null) {
+        if (val.includes('<')) {
+          el.innerHTML = val;
+        } else {
+          el.textContent = val;
+        }
+      }
+    });
+
+    // Update aria-labels on images with data-alt-en / data-alt-fr
+    document.querySelectorAll('[data-alt-en][data-alt-fr]').forEach(el => {
+      el.setAttribute('aria-label', el.getAttribute(lang === 'fr' ? 'data-alt-fr' : 'data-alt-en'));
+    });
+
+    // Update html lang
+    document.documentElement.setAttribute('lang', lang === 'fr' ? 'fr' : 'en');
+    document.title = lang === 'fr'
+      ? 'UAccommodation — Soutien aux handicaps invisibles | Université d\'Ottawa'
+      : 'UAccommodation — Invisible Disability Support | University of Ottawa';
+  }
+
+  langEN.addEventListener('click', () => setLang('en'));
+  langFR.addEventListener('click', () => setLang('fr'));
+
+  /* ─── Mobile Nav ─── */
+  const hamburger = document.getElementById('hamburger');
+  const navLinks  = document.getElementById('navLinks');
+
+  hamburger.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  /* ─── Condition Tabs ─── */
+  const tabs   = document.querySelectorAll('.cond-tab');
+  const panels = document.querySelectorAll('.support-panel');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected','true');
+      const panelId = 'panel-' + tab.dataset.panel;
+      const panel = document.getElementById(panelId);
+      if (panel) panel.classList.add('active');
+    });
+
+    tab.addEventListener('keydown', e => {
+      const arr = Array.from(tabs);
+      const idx = arr.indexOf(tab);
+      if (e.key === 'ArrowRight') { arr[(idx+1) % arr.length].focus(); }
+      if (e.key === 'ArrowLeft')  { arr[(idx - 1 + arr.length) % arr.length].focus(); }
+    });
+  });
+
+  /* ─── Day check-in buttons ─── */
+  const dayBtns = document.querySelectorAll('.day-btn');
+  dayBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      dayBtns.forEach(b => {
+        b.classList.remove('selected-good','selected-hard');
+        b.setAttribute('aria-pressed','false');
+      });
+      btn.setAttribute('aria-pressed','true');
+      if (btn.id === 'btn-hard' || btn.id === 'btn-rest') {
+        btn.classList.add('selected-hard');
+      } else {
+        btn.classList.add('selected-good');
+      }
+    });
+  });
+
+  /* ─── Filter chips ─── */
+  const chips = document.querySelectorAll('.filter-bar .chip');
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      chips.forEach(c => { c.classList.remove('active'); c.setAttribute('aria-pressed','false'); });
+      chip.classList.add('active');
+      chip.setAttribute('aria-pressed','true');
+    });
+  });
+
+  /* ─── Thread item selection ─── */
+  const threads = document.querySelectorAll('.thread-item');
+  threads.forEach(t => {
+    t.addEventListener('click', () => {
+      threads.forEach(x => { x.classList.remove('active'); x.removeAttribute('aria-current'); });
+      t.classList.add('active');
+      t.setAttribute('aria-current','true');
+    });
+    t.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t.click(); }
+    });
+  });
+
+  /* ─── Fade-in on scroll ─── */
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animation = 'fadeUp .5s ease both';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.card, .myth-card, .space-card, .practice-card, .support-card, .task-column, .ref-item, .why-pillar').forEach(el => {
+      el.style.opacity = '0';
+      observer.observe(el);
+    });
+  }
+
+  /* ─── Message send (mock) ─── */
+  const msgBox  = document.getElementById('msg-box');
+  const msgArea = document.querySelector('.messages');
+
+  document.querySelector('.btn-send')?.addEventListener('click', () => {
+    const val = msgBox.value.trim();
+    if (!val) return;
+    const msgEl = document.createElement('div');
+    const nowLabel = currentLang === 'fr' ? 'Vous · À l\'instant' : 'You · Just now';
+    msgEl.innerHTML = `
+      <div class="msg-label" style="text-align:right">${nowLabel}</div>
+      <div class="msg msg-sent" role="note">${val.replace(/</g,'&lt;')}</div>
+    `;
+    msgArea.appendChild(msgEl);
+    msgBox.value = '';
+    msgArea.scrollTop = msgArea.scrollHeight;
+    msgBox.focus();
+  });
+
+  msgBox?.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      document.querySelector('.btn-send').click();
+    }
+  });
+
+  /* ─── Anonymous Feedback Form ─── */
+  const anonSubmitBtn    = document.getElementById('anonSubmitBtn');
+  const anonClearBtn     = document.getElementById('anonClearBtn');
+  const anonConfirmation = document.getElementById('anonConfirmation');
+  const anonText         = document.getElementById('anon-text');
+  const anonCategory     = document.getElementById('anon-category-select');
+
+  anonSubmitBtn?.addEventListener('click', () => {
+    anonConfirmation.classList.add('visible');
+    anonSubmitBtn.disabled = true;
+    anonSubmitBtn.textContent = currentLang === 'fr' ? 'Soumis ✓' : 'Submitted ✓';
+    anonSubmitBtn.style.opacity = '.6';
+    anonConfirmation.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  anonClearBtn?.addEventListener('click', () => {
+    if (anonText) anonText.value = '';
+    if (anonCategory) anonCategory.value = '';
+    anonConfirmation.classList.remove('visible');
+    anonSubmitBtn.disabled = false;
+    anonSubmitBtn.textContent = currentLang === 'fr' ? 'Soumettre anonymement' : 'Submit anonymously';
+    anonSubmitBtn.style.opacity = '1';
+    document.querySelectorAll('.anon-option input[type="checkbox"]').forEach(cb => { cb.checked = false; });
+  });
+
+</script>
+</body>
+</html>
